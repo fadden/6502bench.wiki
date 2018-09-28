@@ -25,6 +25,10 @@ Contents:
 
 ## Tier 1 ##
 
+ * Expand set of symbol definitions.  What's there now is very Apple II-specific,
+   because that's what I know.  (Frankly, the Apple II definitions could
+   use a little work too.)
+
  * Expand assembler output options
    * Configure tab stops for opcode / operand / comment.
    * Configure comment delimiter choices, e.g. box character.
