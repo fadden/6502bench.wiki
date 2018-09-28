@@ -1,2 +1,341 @@
-Stuff to do...
+# TO DO List #
+
+"TO DO" items are sorted into tiers, based on their perceived
+bang-to-buck ratio.
+
+Contents:
+ * [Known Issues](#known-issues)
+ * [Tier 1](#tier-1)
+ * [Tier 2](#tier-2)
+ * [Tier 3](#tier-3)
+
+## Known Issues ##
+
+ * On Windows 10, the code list sometimes glitches during updates.  This
+   sometimes causes fast mouse-wheel scrolling to be "undone".  Easy
+   to reproduce.  Seems to be an issue with the ListView implementation
+   in Windows.
+ * On Windows 10, sometimes resizing the left side panel causes weird
+   redrawing in the right panel.  No idea what this is about.  Seems rare.
+ * On Windows 10, working with very large selections (500K lines) can be
+   very slow.  This is due to the ListView control.  SourceGen has
+   work-arounds for common operations like select-all, but saving and
+   restoring very large selections can take several seconds.
+
+
+## Tier 1 ##
+
+ * Expand assembler output options
+   * Configure tab stops for opcode / operand / comment.
+   * Configure comment delimiter choices, e.g. box character.
+   * Consider making options like upper/lower case and label localization
+     assembler-specific.
+
+ * Improve generated output
+   * Aggregation of adjacent elements.  ".dd1 $00 / .dd1 $01" can be
+     output as ".dd1 $00,$01".
+   * Handle address map edges better.  If I copy code from $1020-1050
+     to $2000, then the code at $1000 that references $1020 should get
+     a "before" label of some sort.  (It currently gets a hex addr because
+     it's not contained by the file.)
+
+ * Handle alternate character sets, e.g. PETSCII.  (I haven't worked with
+   Commodore systems before, so I don't actually know what needs to be
+   done here.)
+   * Option #1: create a single alternate global mapping, similar to what
+     assemblers seem to offer.  All "is it ASCII" actions work through
+     the map.  On output, assemblers that support maps can have the options
+     set and then just use plain ASCII, while others will output hex.
+   * Option #2: allow "normal ASCII" and "mapped ASCII", and identify the
+     map in the format descriptor.  The existing "high ASCII" support
+     could be re-implemented in terms of this; instead of the current
+     normal/high stuff we'd have normal/mapped.  (Could even have multiple
+     separate mappings applied to different parts of the file, if the
+     assemblers allow it.)
+   * Option #3: option #2 but with custom character-by-character mappings
+     rather than a few standard maps.
+
+ * Code list clutter reduction.
+   * Add show/hide region mechanic that allows you to collapse regions
+     of the file to a single line, similar to Visual Studio regions.
+   * Or, have a mode where all unlabeled data lines are collapsed.  Can
+     be toggled with a keyboard shortcut.
+   * Or, have a mode where only the first line of long string and
+     dense-hex items are shown.  Can be toggled with a keyboard shortcut.
+
+ * Labeling improvements.
+   * Support non-unique local labels.  The label localizer can generate these,
+     but we want to be able to enter them into the code list directly.
+     One possibility is to allow specific names, like "loop" or "loop[0-9]"
+     to be entered even when they're not unique.  The assembler would
+     decide what to do with them -- uniquify or localize.
+   * Auto-detection of loop labels.  Rename auto labels from "L1234" to
+     "]LOOP" if the only references to it are short backward conditional
+     branches.  Should be fast enough to do in the on-screen list.
+   * Context-local external address labels, primarily (or exclusively)
+     for zero-page references.  Some programs use a small set of ZP
+     addresses for different things in different parts of the program,
+     so being able to give them a non-global name could be handy.
+
+ * Add "file format recognizers".
+   Simplest form looks at filename and bits of files, and sets default
+   values for things like address and entry-point status flags.  Could
+   pull in optional symbol files and extension scripts.
+   * Could implement as one or several extension scripts.  Possibly
+     platform-specific.
+
+ * Support additional assemblers.
+   * Identify other popular cross-assemblers.
+   * Consider targeting a retro assembler.
+
+ * Extension script enhancements.
+   * Generally figure out where these are going.  The current implementation
+     solves JSR/JSL inlining mostly as a proof of concept.  Probably want
+     to split scripts into multiple interfaces, and just publish the ones
+     that are supported -- no-op calls are expensive.
+   * Scripted viewers: runtime scripts that format data is text or
+     graphics when requested by the main app.  Useful for viewing sprites,
+     Atari DVG, etc.
+   * Define file access primitives so scripts have limited access to files
+     outside the sandbox.  Only useful if something needs data beyond
+     what it can extract from a .sym65, or more data than we want to
+     load into the symbol table.
+   * Define some sort of "struct" mechanism, e.g. for operating
+     system parameter blocks.
+   * Allow scripts to generate a wider variety of things, like EOL and
+     multi-line comments.
+   * Define a way for scripts to indicate that they need a certain .sym65
+     file, so we can notify the user if it isn't part of the project.
+
+ * Performance fix in DataAnalysis.AnalyzeUncategorized.
+   * This will allow the uncategorized data analyzer enough time to
+     automatically scan for other string types, such as strings prefixed
+     by length or null-terminated.
+
+ * Easy UI tweaks.
+   * When a line is selected, highlight the operands of lines that
+     reference it (similar to the current "highlight lines that the
+     current line's operand references, but in reverse).
+   * References window could indicate read/write/RMW op.
+   * Highlight overridden status flag entries.  Ideally highlight the
+     non-default flags only.
+   * Keyboard shortcut for hinting.  Could be a two-key sequence, e.g.
+     Ctrl+H [Ctrl+]D for data hints.  Might want to override the default
+     behavior and make it a "hint first byte only" for code.
+
+ * Priority UI fixes (i.e. stuff that annoys me).
+   * If a multi-line note or comment is partially visible at the top of
+     the screen, any edit causes the view to be positioned so that the
+     entire note or comment is visible.
+
+ * Periodic autosave to a temp file, in case something crashes.
+
+## Tier 2 ##
+
+ * Replace ListView with a custom control.  The standard Windows ListView
+   is glitchy and has spectacularly poor performance when working with
+   selections.  Sometimes fast movement with the scroll wheel gets
+   rejected.
+
+ * Better support for 65816 code, especially multi-bank programs.
+   * Add tabs to the code list, and use one tab per 64K bank.  This keeps
+     the number of lines in the code list view to a manageable level, and
+     reduces the amount of work required after every edit because we
+     don't have to update stuff in tabs that aren't visible.  Doesn't
+     help with code analysis or 24-bit xref generation, but that should
+     be manageable.
+   * Need to figure out how to handle 16-bit address data ops, which form a
+     24-bit address by adding the data bank register.  (16-bit code ops
+     use the program bank register, which is fine.)  We probably can't
+     track the value of B reliably, so we'll need some way to let the
+     user specify what B should be, globally or by region.  Specify as an
+     absolute number or (for IIgs OMF) a segment reference.
+   * Proper handling of MVN/MVP double-operand editing.  (We can tuck a
+     format descriptor for the second operand inside, attaching it to the
+     offset of the first operand byte.)
+   * Macro generation for IIgs toolbox calls.  This is a little weird
+     because, instead of reformatting an operand, we're actually replacing
+     LDX/JSL with an arbitrary string.  Definitely something that would
+     happen as part of asm generation, not in the on-screen code list.
+
+ * UI appearance improvements.  (The UI looks like somebody filled a
+   piñata with Windows Forms and then smashed it open with an ugly stick.)
+   * Make the "Info" window less horrible.
+   * The file and window icon look like they were thrown together in
+     a couple of minutes by somebody with no artistic ability.  Weird.
+   * Add a vertical bar with a graphical representation of the contents.
+     Use different colors for code/data, notes, global labels, long comments.
+   * Some of the info and error dialogs are hard to read.
+
+ * UX improvements.
+   * Improve the "find" feature.  Case-sensitivity, regex, incremental
+     searching, "you have wrapped" dialog disable, choose direction.
+   * Add "problem finders".  Find the next line with a broken weak
+     reference, or an external reference for which we have no symbol.
+   * Symbols window could have additional options, e.g. display the
+     value in hex/dec, filter on exported symbols, etc.  Maybe a "is
+     actually used" filter to screen out un-referenced platform symbols.
+   * Code and data that runs off the end of a bank should have its
+     address shown in red, especially on non-65816.  (It currently flows
+     into the next bank.)
+   * Keyboard shortcut to rotate through operand states.  Would be a
+     quick way to set an operand to decimal or ASCII.
+   * Add a "reload platform symbols and extension scripts" menu item.
+     (Could just monitor the files for updates and reload them automatically,
+     but that might lead to surprises.)
+   * Make the Apply button in Project Properties immediate, rather than
+     waiting until the dialog closes.  This would create a new undo item
+     every time Apply was hit, which might be useful.
+   * Better integration of Help, e.g. help buttons on editor dialogs.  (I
+     started out doing this, but stopped because things get weird when you
+     try to shell-open a web page with an anchor string under Windows.)
+
+ * Analyzer improvements.
+   * Trace code across indirect jumps, e.g. "JMP (addr)", if we can determine
+     that the operand address is within the file *and* the location
+     referenced is also within the file.  Handle the incorrect behavior
+     at page boundaries on the 6502.
+   * Identify common patterns, like "LDA #<label / STA ZP / LDA #>label /
+     STA ZP+1", and apply appropriate formats automatically.
+
+ * Improve support for sharing exported symbols between projects.
+   * Current approach requires a manual import, but can pull the symbols
+     directly out of another .dis65 project file.
+   * Could do an auto-export when a project is saved, generating a .sym65
+     symbol file with exported symbols.
+   * Could link projects together, so they automatically import symbols
+     from each other when the project is loaded.
+
+ * Allow "code patching": replacement of small sections of code.  These
+   could be toggled on or off at generation time.  This would allow minor
+   fixes to be made at fixed addresses.  (Could allow patches to extend
+   the size of the original.)
+
+ * Print feature.  Useful for printing a listing to PDF.
+
+ * User interface regression tests.  The current regression tests only
+   exercise the analyzer.
+
+ * The "diassembly" clipboard format should include the full dump of
+   the "bytes" field, not just the first few.  Important for multi-byte
+   data items like strings and dense hex.  Less important for .fill.
+
+ * Use a non-JSON format for project files.  A custom format would be more
+   compact, easier to hand-edit, and yield better diffs.
+
+## Tier 3 ##
+
+ * Support Apple IIgs OMF.
+   * Need to write an OMF loader that loads one segment per bank and does
+     the relocation fixups.  May need to pull code out of resource forks.
+   * The real trick is figuring out how to generate assembly code that
+     recreates the original file.  (Might have to waive that for this.)
+   * Could do fancy tricks like extracting labels from IIgs debugger
+     conventions.
+
+ * Code descrambler
+   * Allow an extension script to define how a region of code should be
+     descrambled.  These kick in at load time.  They should work both
+     directions, so we can apply the reverse direction to the generated
+     output before comparing it to the original.  (Alternatively, just
+     compare the output to the descrambled original.)  Might be better
+     to just do this with pre-/post-SourceGen code.
+
+ * Support extracting data from archives and disk images.  This
+   could be useful for extracting files directly from native disk formats,
+   but also for things like arcade cabinet ROM image archives, where code
+   intended to be a single binary in memory is split into multiple files
+   (one per ROM chip).  Would need to allow selection of files within an
+   archive/image and perhaps a "load map" for multi-file items.
+
+ * In-place editing of data items in the GUI, so you can edit a label
+   without having a dialog pop up.  This is a little hard to work because
+   all of the edit dialogs have multiple items, or a least a character count.
+
+ * Improve "recent files"
+   * Make the count configurable.  Have some options for what appears in
+     the main window when no project is opened.
+   * Add a "clear" button.
+   * Allow projects to be "pinned" in place.
+
+ * In the data format editor, split "Address" into "Data Address and "Code
+   Address".  The latter applies a code entry point hint to the target
+   address so you don't have to go through and add them by hand.
+
+ * Better address map edge handling.
+   For code that relocates parts of itself, sources will have a
+   "before EQU" and an "after EQU", and the copy code will load from one
+   and store to the other.  We don't have that, so the "before" address
+   looks like it lives outside the file.  We can generate a map-edge symbol.
+
+ * Analyzer tweaks
+   * Propagate status flags back from RTS during code analysis.  Rarely useful.
+   * Recognize and disassemble SWEET-16 code.
+   * Support disassembly of relocatable object files (Merlin REL, CC65 .o).
+   * Notice when a .fill ends right at a page boundary, and generate an
+     "align" directive on the assumption that they're padding it out.
+   * Auto-detection of compiled code.  For certain popular compilers we
+     could identify prolog/epilog, variables, etc.
+   * Allow areas to be marked as "don't care".  Generate a .fill instruction,
+     and skip over them when comparing vs. the original binary.  Useful for
+     unused areas that were filled with garbage, e.g. for page alignment.
+   * Handle address mirroring somehow.  For example, the Atari 2600
+     uses the same RAM for $80-ff and $180-1ff.  (Not really sure what the
+     diassembler should do with that knowledge.)
+   * Add a peephole optimizer to suggest improvements.  (This is not really
+     the way a disassembler should be used, but we do have enough data to
+     identify some common situations.)
+
+ * Generation tweaks
+   * Fold long end-of-line comments across multiple lines.  Either bump
+     to the next line with "; ", or insert blank lines if the following
+     line already has an EOL comment.
+   * Add a "no auto labels" mode.  Instead of generating a label like "L1234",
+     just reference an offset from the previous user-specified label.
+     (Seems like a step in the wrong direction.)
+
+ * Extension script goodies
+   * Define a way to have shared code libraries.
+   * Improve debugging.  The Visual Studio debugger is a little hit-and-miss
+     depending on how things are configured.  With a Debug build and the
+     sandbox disabled it works quite well, but we may be able to do better
+     in a regular Release environment.
+
+ * Allow different symbols for reading and writing from an external address.
+   Useful for I/O registers.  (Need to decide who wins on an RMW op.)
+
+ * Allow aribtrary expressions in places that currently accept symbols
+   (instruction and data operands).  This is straightforward to manage
+   within SourceGen, but can be difficult to generate for all cross-assemblers
+   if the complexity gets too high.
+
+ * Use Visual Studio style docking windows, allowing the UI to be configured
+   freely.  I have no idea how to do that.
+
+ * Multi-operand editing for instructions.  Like what we do for data, but
+   for code.  Not sure how often that will be useful, or how it will work
+   for an arbitrary selection.  (The keyboard shortcut that rotates through
+   the various numeric forms might be sufficient.)
+
+ * Some sort of "progress" indicator in the status bar.  Maybe an
+   indication of code%, data%, inline-data%, uncategorized data%.
+
+ * Provide a way to define generated data.  This is mostly useful when the
+   target assembler supports the concept, e.g. Merlin's LUP directive.  This
+   might be too assembler-specific, although it's okay if the code list shows
+   an expression and the assembled output has a dense-hex dump.
+
+ * Add a revision number to a platform symbol files, which are copied into
+   the project file.  That way the user can know if they're using the
+   correct version of RuntimeData symbol files.  (Not convinced a single
+   version number is the answer here.)
+
+ * Add some attributes to the project, like author info and data created.
+   Sort of a "header note" that doesn't get displayed.  Could also add a
+   URL where the data file can be downloaded.  Could even do the download
+   automatically.
+
+ * Allow select-all and copy operations in the Symbols window.  This would
+   allow extracting the full symbol table to a spreadsheet.
+
 
