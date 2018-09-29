@@ -126,6 +126,9 @@ Contents:
    * Keyboard shortcut for hinting.  Could be a two-key sequence, e.g.
      Ctrl+H [Ctrl+]D for data hints.  Might want to override the default
      behavior and make it a "hint first byte only" for code.
+   * Save window location.  If location + size doesn't put it completely
+     off-screen, restore to previous location.  Also, if the window was
+     maximized, restore that.
 
  * Priority UI fixes (i.e. stuff that annoys me).
    * If a multi-line note or comment is partially visible at the top of
