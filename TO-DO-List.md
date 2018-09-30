@@ -15,8 +15,10 @@ Contents:
    sometimes causes fast mouse-wheel scrolling to be "undone".  Easy
    to reproduce.  Seems to be an issue with the ListView implementation
    in Windows.
- * On Windows 10, sometimes resizing the left side panel causes weird
-   redrawing in the right panel.  No idea what this is about.  Seems rare.
+ * On Windows 10, the right splitter panel (where the Symbols window is)
+   sometimes becomes unresponsive to clicks, and doesn't seem to redraw
+   properly.  Hitting Escape causes an update, but it doesn't recover.
+   Resizing the application window seems to shake it loose.
  * On Windows 10, working with very large selections (500K lines) can be
    very slow.  This is due to the ListView control.  SourceGen has
    work-arounds for common operations like select-all, but saving and
