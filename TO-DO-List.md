@@ -250,6 +250,13 @@ Contents:
      compare the output to the descrambled original.)  Might be better
      to just do this with pre-/post-SourceGen code.
 
+ * Add a template-driven assembly code generation feature.  You can define
+   pseudo-ops and expression formats for the on-screen code list; with a
+   bit more effort this could be extended to source generation.  The output
+   is unlikely to run out of the box due to assembler quirks and bugs, but
+   this would provide a way for somebody to generate output for their
+   personal favorite assembler without requiring full support.
+
  * Support extracting data from archives and disk images.  This
    could be useful for extracting files directly from native disk formats,
    but also for things like arcade cabinet ROM image archives, where code
