@@ -146,6 +146,14 @@ Contents:
    selections.  Sometimes fast movement with the scroll wheel gets
    rejected.
 
+  * Add support for jump tables with split low/high parts (see the
+    A2-Amper-fdraw example's jumptabl/jumptabh for an example).  We could
+    display it the way we would a 16-bit jump table, then "unwrap" it
+    when generating assembly sources, but that's not necessary (and might
+    be confusing).  The key thing is to make it easier to declare that a
+    range of bytes contains 16-bit addresses when those bytes are
+    spread across two tables of equal size.
+
  * Better support for 65816 code, especially multi-bank programs.
    * Add tabs to the code list, and use one tab per 64K bank.  This keeps
      the number of lines in the code list view to a manageable level, and
