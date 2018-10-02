@@ -139,6 +139,11 @@ Contents:
 
  * Periodic autosave to a temp file, in case something crashes.
 
+ * Make the auto-label prefix meaningful.  We currently use "Lxxxx", but
+   that could be something more interesting, like "Sxxxx" for a subroutine
+   (i.e. target of a JSR) targets or "BWxxxx" for a self-modified instruction
+   that is also branched to.
+
 ## Tier 2 ##
 
  * Replace ListView with a custom control.  The standard Windows ListView
