@@ -1,3 +1,11 @@
-Some information about 6502bench...
+Current plan:
+
+1. Finish 1.0.
+   1. Fix / augment Help documentation.
+   2. Add a second tutorial with advanced features.
+   3. Add missing feature: auto-format of split address tables
+   4. Add some keyboard shortcuts and minor QoL stuff.
+2. Start work on 1.1
+   1. Feature set TBD
 
 See the ["TO DO" list](https://github.com/fadden/6502bench/wiki/TO-DO-List) for future possibilities.
