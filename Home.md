@@ -5,7 +5,8 @@ Current plan:
    2. Add a second tutorial with advanced features.
    3. Add missing feature: auto-format of split address tables
    4. Add some keyboard shortcuts and minor QoL stuff.
+   5. Release as beta, polish, release as final.
 2. Start work on 1.1
-   1. Feature set TBD
+   1. Feature set TBD; expected focus is lightweight Tier 1 items.
 
 See the ["TO DO" list](https://github.com/fadden/6502bench/wiki/TO-DO-List) for future possibilities.
