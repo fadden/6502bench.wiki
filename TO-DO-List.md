@@ -93,6 +93,11 @@ Contents:
  * Support additional assemblers.
    * Identify other popular cross-assemblers.
    * Consider targeting a retro assembler.
+   * Make it easier to add support for an assembler.  In an ideal world you
+     could define one with some sort of syntax definition.  In a less ideal
+     world it would be implemented in C#, but in a file compiled at runtime
+     rather than hard-coded in.  In the current world it should at least be
+     easier to do.
 
  * Extension script enhancements.
    * Generally figure out where these are going.  The current implementation
