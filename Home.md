@@ -7,6 +7,7 @@ Current plan:
    4. Add some keyboard shortcuts and minor QoL stuff.
    5. Release as beta, polish, release as final.
 2. Start work on 1.1
-   1. Feature set TBD; expected focus is lightweight Tier 1 items.
+   1. Add a third cross-assembler, and make it easier to add more.
+   2. Other features TBD; expected focus is lightweight Tier 1 items.
 
 See the ["TO DO" list](https://github.com/fadden/6502bench/wiki/TO-DO-List) for future possibilities.
