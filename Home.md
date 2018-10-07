@@ -11,3 +11,5 @@ Current plan:
    2. Other features TBD; expected focus is lightweight Tier 1 items.
 
 See the ["TO DO" list](https://github.com/fadden/6502bench/wiki/TO-DO-List) for future possibilities.
+
+(I should set this up on the "Projects" tab...)
