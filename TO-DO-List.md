@@ -44,6 +44,8 @@ Contents:
      to $2000, then the code at $1000 that references $1020 should get
      a "before" label of some sort.  (It currently gets a hex addr because
      it's not contained by the file.)
+   * Group .EQ items by tag, so similar constants get grouped together.
+     Maybe insert a full-line comment above a group?
 
  * Handle alternate character sets, e.g. PETSCII.  (I haven't worked with
    Commodore systems before, so I don't actually know what needs to be
