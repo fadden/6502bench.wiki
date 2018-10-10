@@ -1,4 +1,13 @@
-# Change Log #
+A detailed log of changes, in reverse chronological order.
+
+## 2018/10/09 1.0.0-beta1 ##
+Other changes:
+* Improved hinting.  Added keyboard shortcuts, and changed behavior to only hint the first byte on each selected line.
+* Merged "edit operand" and "edit data format" into combined "edit operand".
+* Added a keyboard shortcut for disabling the uncategorized data analyzer.
+* Added additional tutorials.
+* Merged a couple of RuntimeData READMEs into the main HTML documentation.
+* Misc documentation cleanup.
 
 ## 2018/10/07 1.0.0-alpha3 ##
 New features:
