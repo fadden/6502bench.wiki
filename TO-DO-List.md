@@ -63,6 +63,9 @@ Contents:
    * Option #3: option #2 but with custom character-by-character mappings
      rather than a few standard maps.
 
+ * UI/UX improvements
+   * Make Ctrl+W do something useful w.r.t. formatting words.
+
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
      of the file to a single line, similar to Visual Studio regions.
@@ -105,6 +108,14 @@ Contents:
      copy/paste.  Unclear how useful this will be in practice, but it'd be
      easier than a full "create asm definition from templates".
 
+ * Symbol file enhancements.
+   * We currently have "address" and "constant".  Might be useful to identify
+     vectors (which are expected to point to code, making it easier to spot
+     lda #<thing / sta vector / lda #>thing / sta vector+1).
+   * Allow definition of non-ASCII character constants, e.g. CR=13 / LF=10,
+     that will be used when an operand is formatted as ASCII but the value
+     is outside the ASCII range.  Could be global, could be custom.
+
  * Extension script enhancements.
    * Generally figure out where these are going.  The current implementation
      solves JSR/JSL inlining mostly as a proof of concept.  Probably want
@@ -136,12 +147,6 @@ Contents:
    * References window could indicate read/write/RMW op.
    * Highlight overridden status flag entries.  Ideally highlight the
      non-default flags only.
-   * Keyboard shortcut for hinting.  Could be a two-key sequence, e.g.
-     Ctrl+H [Ctrl+]D for data hints.  Might want to override the default
-     behavior and make it a "hint first byte only" for code.
-   * Save window location.  If location + size doesn't put it completely
-     off-screen, restore to previous location.  Also, if the window was
-     maximized, restore that.
 
  * Priority UI fixes (i.e. stuff that annoys me).
    * If a multi-line note or comment is partially visible at the top of
@@ -154,15 +159,6 @@ Contents:
    that could be something more interesting, like "Sxxxx" for a subroutine
    (i.e. target of a JSR) targets or "BWxxxx" for a self-modified instruction
    that is also branched to.
-
- * Add support for address tables with split low/high parts (see the
-   A2-Amper-fdraw example's jumptabl/jumptabh for an example).  We could
-   display it the way we would a 16-bit jump table, then "unwrap" it
-   when generating assembly sources, but that's not necessary (and might
-   be confusing).  The key thing is to make it easier to declare that a
-   range of bytes contains 16-bit addresses when those bytes are
-   spread across two tables of equal size.
-
 
 ## Tier 2 ##
 
@@ -202,11 +198,12 @@ Contents:
  * UI appearance improvements.  (The UI looks like somebody filled a
    piñata with Windows Forms and then smashed it open with an ugly stick.)
    * Make the "Info" window less horrible.
-   * The file and window icon look like they were thrown together in
-     a couple of minutes by somebody with no artistic ability.  Weird.
+   * The file and window icons look like they were thrown together in
+     a couple of minutes by somebody with no artistic ability.  (They were.)
    * Add a vertical bar with a graphical representation of the contents.
      Use different colors for code/data, notes, global labels, long comments.
    * Some of the info and error dialogs are hard to read.
+   * Add a "dark" UI theme.
 
  * UX improvements.
    * Improve the "find" feature.  Case-sensitivity, regex, incremental
@@ -230,6 +227,8 @@ Contents:
    * Better integration of Help, e.g. help buttons on editor dialogs.  (I
      started out doing this, but stopped because things get weird when you
      try to shell-open a web page with an anchor string under Windows.)
+   * Move the view to the last change when undo or redo is hit.  Alternatively,
+     have a key that jumps to the location of the last thing you changed.
 
  * Analyzer improvements.
    * Trace code across indirect jumps, e.g. "JMP (addr)", if we can determine
@@ -238,6 +237,8 @@ Contents:
      at page boundaries on the 6502.
    * Identify common patterns, like "LDA #<label / STA ZP / LDA #>label /
      STA ZP+1", and apply appropriate formats automatically.
+   * Add a jump-table recognizer that essentially code-hints every JMP
+     instruction in the selection.
 
  * Improve support for sharing exported symbols between projects.
    * Current approach requires a manual import, but can pull the symbols
@@ -257,8 +258,8 @@ Contents:
  * User interface regression tests.  The current regression tests only
    exercise the analyzer.
 
- * The "diassembly" clipboard format should include the full dump of
-   the "bytes" field, not just the first few.  Important for multi-byte
+ * The "disassembly" clipboard format could include the full dump of
+   the "bytes" field, not just the first few.  Useful for multi-byte
    data items like strings and dense hex.  Less important for .fill.
 
  * Use a non-JSON format for project files.  A custom format would be more
@@ -270,7 +271,8 @@ Contents:
    * Need to write an OMF loader that loads one segment per bank and does
      the relocation fixups.  May need to pull code out of resource forks.
    * The real trick is figuring out how to generate assembly code that
-     recreates the original file.  (Might have to waive that for this.)
+     recreates the original file.  (Might have to waive that for this --
+     could just have an "OMF Loader" and work off the output.)
    * Could do fancy tricks like extracting labels from IIgs debugger
      conventions.
 
@@ -340,7 +342,7 @@ Contents:
      line already has an EOL comment.
    * Add a "no auto labels" mode.  Instead of generating a label like "L1234",
      just reference an offset from the previous user-specified label.
-     (Seems like a step in the wrong direction.)
+     (Seems like a step in the wrong direction, but might be useful.)
 
  * Extension script goodies
    * Define a way to have shared code libraries.
@@ -358,11 +360,11 @@ Contents:
    if the complexity gets too high.
 
  * Use Visual Studio style docking windows, allowing the UI to be configured
-   freely.  I have no idea how to do that.
+   freely.  (I have no idea how to do this.)
 
  * Multi-operand editing for instructions.  Like what we do for data, but
    for code.  Not sure how often that will be useful, or how it will work
-   for an arbitrary selection.  (The keyboard shortcut that rotates through
+   for an arbitrary selection.  (A keyboard shortcut that rotates through
    the various numeric forms might be sufficient.)
 
  * Some sort of "progress" indicator in the status bar.  Maybe an
