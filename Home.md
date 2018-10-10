@@ -1,9 +1,7 @@
 Current plan:
 
 1. Finish 1.0.
-   1. Add a second tutorial with advanced features.
-   2. Add some keyboard shortcuts and minor QoL stuff.
-   3. Release as beta, polish, release as final.
+   1. Beta is out; fix any issues and release.
 2. Start work on 1.1
    1. Add a third cross-assembler, and make it easier to add more.
    2. Other features TBD; expected focus is lightweight Tier 1 items.
