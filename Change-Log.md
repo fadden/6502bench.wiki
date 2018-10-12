@@ -1,6 +1,19 @@
 A detailed log of changes, in reverse chronological order.
 
-## 2018/10/09 1.0.0-beta1 ##
+### 2018/10/12 1.0.0-beta2 ###
+New features:
+* Added some symbols for C64, C128, and Atari Lynx.
+
+Bug fixes:
+* Fix selection highlight update (crash).
+* Fix add-label shortcut for adjusted operands.
+* Fix code list column width save/restore.
+
+Other changes:
+* Improve behavior under Mono.  No longer crashing on startup.  Gets kinda funky though.
+* Recognize mouse thumb button as navigate-back (just like web browsers).
+
+### 2018/10/09 1.0.0-beta1 ###
 Other changes:
 * Improved hinting.  Added keyboard shortcuts, and changed behavior to only hint the first byte on each selected line.
 * Merged "edit operand" and "edit data format" into combined "edit operand".
@@ -9,7 +22,7 @@ Other changes:
 * Merged a couple of RuntimeData READMEs into the main HTML documentation.
 * Misc documentation cleanup.
 
-## 2018/10/07 1.0.0-alpha3 ##
+### 2018/10/07 1.0.0-alpha3 ###
 New features:
 * Added split-address table formatter.
 * Save & restore main window location and maximization state.
@@ -28,9 +41,9 @@ Other changes:
 * Flipped the Name and Value columns in the Symbols window.
 * Edited / expanded documentation.
 
-## 2018/09/28 1.0.0-alpha2 ##
+### 2018/09/28 1.0.0-alpha2 ###
 Bug fixes:
 * Fixed crash on startup.
 
-## 2018/09/28 1.0.0-alpha1 ##
+### 2018/09/28 1.0.0-alpha1 ###
 Initial release.
