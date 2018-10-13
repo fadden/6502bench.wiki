@@ -307,6 +307,8 @@ Contents:
      the main window when no project is opened.
    * Add a "clear" button.
    * Allow projects to be "pinned" in place.
+   * Add hotkeys to allow a quick switch between projects.  Maybe Ctrl+1,
+     Ctrl+2, etc.
 
  * In the data format editor, split "Address" into "Data Address and "Code
    Address".  The latter applies a code entry point hint to the target
