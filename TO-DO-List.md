@@ -85,10 +85,10 @@ Contents:
    * Auto-detection of loop labels.  Rename auto labels from "L1234" to
      "]LOOP" if the only references to it are short backward conditional
      branches.  Should be fast enough to do in the on-screen list.
-   * Context-local external address labels, primarily (or exclusively)
-     for zero-page references.  Some programs use a small set of ZP
-     addresses for different things in different parts of the program,
-     so being able to give them a non-global name could be handy.
+   * Local definition/redefinition of zero-page labels.  These are often used
+     as general-purpose variables, acting as a pointer in one function and a
+     counter in another, so giving them a single global name isn't helpful
+     in a large program.  Some sort of local / inline naming would be nice.
 
  * Add "file format recognizers".
    Simplest form looks at filename and bits of files, and sets default
