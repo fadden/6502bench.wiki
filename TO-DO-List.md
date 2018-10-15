@@ -65,6 +65,8 @@ Contents:
 
  * UI/UX improvements
    * Make Ctrl+W do something useful w.r.t. formatting words.
+   * Edit Operand should always allow you to edit the target label.  (May
+     need to rework the "shortcut" concept.)
 
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
