@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2018/10/16 1.0.0 ###
+Bug fixes:
+* Fix goto-by-offset, which would occasionally not find the destination.
+
 ### 2018/10/12 1.0.0-beta2 ###
 New features:
 * Added some symbols for C64, C128, and Atari Lynx.
