@@ -1,20 +1,32 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2018/10/26 1.1.0-dev1 ###
+New features:
+ * Generalized assembler configuration.  Output column widths may now be set separately for each assembler.
+ * Added 64tass assembler support.
+ * Added setting to insert spaces between bytes in the Bytes column.
+
+Bug fixes:
+ * Changed the glyph used to indicate embedded instructions.  The previous one didn't render correctly on Win7 or Linux.
+
+Other changes:
+ * Added a "cross-assembler bugs & quirks" section to the manual.
+
 ### 2018/10/16 1.0.0 ###
 Bug fixes:
-* Fix goto-by-offset, which would occasionally not find the destination.
+* Fixed goto-by-offset, which would occasionally not find the destination.
 
 ### 2018/10/12 1.0.0-beta2 ###
 New features:
 * Added some symbols for C64, C128, and Atari Lynx.
 
 Bug fixes:
-* Fix selection highlight update (crash).
-* Fix add-label shortcut for adjusted operands.
-* Fix code list column width save/restore.
+* Fixed selection highlight update (crash).
+* Fixed add-label shortcut for adjusted operands.
+* Fixed code list column width save/restore.
 
 Other changes:
-* Improve behavior under Mono.  No longer crashing on startup.  Gets kinda funky though.
+* Improved behavior under Mono.  No longer crashing on startup.  Gets kinda funky though.
 * Recognize mouse thumb button as navigate-back (just like web browsers).
 
 ### 2018/10/09 1.0.0-beta1 ###
