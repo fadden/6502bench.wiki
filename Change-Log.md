@@ -24,7 +24,7 @@ Bug fixes:
 Other changes:
  * Added a "cross-assembler bugs & quirks" section to the manual.
 
-### 2018/10/16 1.0.0 ###
+## 2018/10/16 1.0.0 ##
 Bug fixes:
 * Fixed goto-by-offset, which would occasionally not find the destination.
 
