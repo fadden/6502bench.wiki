@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2018/11/12 1.1.0-dev2 ###
+New features:
+ * Added "Format As Word" (Ctrl+W).
+
+Bug fixes:
+ * Work around cc65 single-pass behavior.
+ * Work around Merlin 32 instruction parsing bug.
+
+Other changes:
+ * Made double-click on opcode of partial labels (e.g. `LDA #<label`) jump to label.
+ * Added 2014-label-dp regression test.
+
 ### 2018/10/26 1.1.0-dev1 ###
 New features:
  * Generalized assembler configuration.  Output column widths may now be set separately for each assembler.
