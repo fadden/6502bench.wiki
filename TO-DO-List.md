@@ -272,6 +272,10 @@ Contents:
  * Use a non-JSON format for project files.  A custom format would be more
    compact, easier to hand-edit, and yield better diffs.
 
+ * User-specifiable formatting for bitmaps and other chunks of data that
+   are a multiple of N bytes (essentially just a byte-per-line setting for
+   the "dense hex" format).
+
 ## Tier 3 ##
 
  * Support Apple IIgs OMF.
