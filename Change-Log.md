@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/04/15 1.1.0-dev3 ###
+New features:
+ * Added optional annotation of auto-labels.
+
+Other changes:
+ * Added more detail to cross-reference window.
+
 ### 2018/11/12 1.1.0-dev2 ###
 New features:
  * Added "Format As Word" (Ctrl+W).
