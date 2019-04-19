@@ -27,12 +27,15 @@ Contents:
 
 ## Tier 1 ##
 
+ * Replace WinForms with WPF.  The bulk of the UI is built out of ListView,
+   and the WinForms ListView is slow and glitchy.  The hoped-for easy port
+   to Linux didn't materialize.  Time to change tracks.
+
  * Expand set of symbol definitions.  Need C64, Atari, others; what's there
    now is very Apple II-specific, because that's what I know.  (Frankly,
    the Apple II definitions could use a little work too.)
 
  * Expand assembler output options
-   * Configure tab stops for opcode / operand / comment.
    * Configure comment delimiter choices, e.g. box character.
    * Consider making options like upper/lower case and label localization
      assembler-specific.
@@ -64,14 +67,11 @@ Contents:
      rather than a few standard maps.
 
  * UI/UX improvements
-   * Make Ctrl+W do something useful w.r.t. formatting words.
    * Edit Operand should always allow you to edit the target label.  (May
      need to rework the "shortcut" concept.)
    * Make the max operand width configurable for the code list, so big
      string/dense-hex chunks don't strand your comments halfway across
      the screen.
-   * Double-clicking the opcode of `LDA #<label` should take you to
-     the label.
 
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
@@ -106,10 +106,7 @@ Contents:
    * Identify other popular cross-assemblers.
    * Consider targeting a retro assembler.
    * Make it easier to add support for an assembler.  In an ideal world you
-     could define one with some sort of syntax definition.  In a less ideal
-     world it would be implemented in C#, but in a file compiled at runtime
-     rather than hard-coded in.  In the current world it should at least be
-     easier to do.
+     could define one with some sort of syntax definition.
    * Maybe add an "assembler" that just takes the formatting definitions
      from the display list and uses that to generate source.  Easier than
      copy/paste.  Unclear how useful this will be in practice, but it'd be
@@ -142,16 +139,15 @@ Contents:
    * Define a way for scripts to indicate that they need a certain .sym65
      file, so we can notify the user if it isn't part of the project.
 
- * Performance fix in DataAnalysis.AnalyzeUncategorized.
-   * This will allow the uncategorized data analyzer enough time to
-     automatically scan for other string types, such as strings prefixed
-     by length or null-terminated.
+ * Expand DataAnalysis.AnalyzeUncategorized.
+   * Automatically scan for other string types, such as strings prefixed
+     by length or null-terminated.  May require pre-scanning the data
+     file to get decent performance.
 
  * Easy UI tweaks.
    * When a line is selected, highlight the operands of lines that
      reference it (similar to the current "highlight lines that the
      current line's operand references, but in reverse).
-   * References window could indicate read/write/RMW op.
    * Highlight overridden status flag entries.  Ideally highlight the
      non-default flags only.
 
@@ -162,24 +158,7 @@ Contents:
 
  * Periodic autosave to a temp file, in case something crashes.
 
- * Make the auto-label prefix meaningful.  We currently use "Lxxxx", but
-   that could be something more interesting, like "Sxxxx" for a subroutine
-   (i.e. target of a JSR) targets or "BWxxxx" for a self-modified instruction
-   that is also branched to.
-
 ## Tier 2 ##
-
- * Choose to stick with WinForms or switch to WPF.  WinForms is old and
-   on its way out, but has some support in Mono, potentially allowing
-   a single application binary to run on Linux, Mac OS X, and Windows.
-   Mono's official position is "no WPF", so if we switch we will need
-   some other portability strategy.  (Wine doesn't seem compatible with
-   the current implementation of SourceGen.)
-
- * Replace ListView with a custom control.  The standard Windows ListView
-   is glitchy and has spectacularly poor performance when working with
-   selections.  Sometimes fast movement with the scroll wheel gets
-   rejected.
 
  * Better support for 65816 code, especially multi-bank programs.
    * Add tabs to the code list, and use one tab per 64K bank.  This keeps
@@ -255,11 +234,6 @@ Contents:
    * Could link projects together, so they automatically import symbols
      from each other when the project is loaded.
 
- * Allow "code patching": replacement of small sections of code.  These
-   could be toggled on or off at generation time.  This would allow minor
-   fixes to be made at fixed addresses.  (Could allow patches to extend
-   the size of the original.)
-
  * Print feature.  Useful for printing a listing to PDF.
 
  * User interface regression tests.  The current regression tests only
@@ -286,6 +260,11 @@ Contents:
      could just have an "OMF Loader" and work off the output.)
    * Could do fancy tricks like extracting labels from IIgs debugger
      conventions.
+
+ * Allow "code patching": replacement of small sections of code.  These
+   could be toggled on or off at generation time.  This would allow minor
+   fixes to be made at fixed addresses.  (Could allow patches to extend
+   the size of the original.)
 
  * Code descrambler
    * Allow an extension script to define how a region of code should be
@@ -367,7 +346,7 @@ Contents:
  * Allow different symbols for reading and writing from an external address.
    Useful for I/O registers.  (Need to decide who wins on an RMW op.)
 
- * Allow aribtrary expressions in places that currently accept symbols
+ * Allow arbitrary expressions in places that currently accept symbols
    (instruction and data operands).  This is straightforward to manage
    within SourceGen, but can be difficult to generate for all cross-assemblers
    if the complexity gets too high.
