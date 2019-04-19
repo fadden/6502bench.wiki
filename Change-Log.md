@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/04/19 1.1.0 ###
+Bug fixes:
+ * Don't crash when assembling if the assemblers have never been configured.
+
 ### 2019/04/15 1.1.0-dev3 ###
 New features:
  * Added optional annotation of auto-labels.
