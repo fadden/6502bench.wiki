@@ -1,6 +1,6 @@
 A detailed log of changes, in reverse chronological order.
 
-### 2019/07/21 ###
+### 2019/07/21 1.2.0-beta1 ###
 Other changes:
  * Ported entire user interface from WinForms to WPF.
 
