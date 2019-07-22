@@ -1,6 +1,10 @@
 A detailed log of changes, in reverse chronological order.
 
-### 2019/04/19 1.1.0 ###
+### 2019/07/21 ###
+Other changes:
+ * Ported entire user interface from WinForms to WPF.
+
+## 2019/04/19 1.1.0 ##
 Bug fixes:
  * Don't crash when assembling if the assemblers have never been configured.
 
