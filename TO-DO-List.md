@@ -11,25 +11,14 @@ Contents:
 
 ## Known Issues ##
 
- * On Windows 10, the code list sometimes glitches during updates.  This
-   sometimes causes fast mouse-wheel scrolling to be "undone".  Easy
-   to reproduce.  Seems to be an issue with the ListView implementation
-   in Windows.
- * On Windows 10, the right splitter panel (where the Symbols window is)
-   sometimes becomes unresponsive to clicks, and doesn't seem to redraw
-   properly.  Hitting Escape causes an update, but it doesn't recover.
-   Resizing the application window seems to shake it loose.
- * On Windows 10, working with very large selections (500K lines) can be
+ * Working with very large selections (> 5K lines) can be
    very slow.  This is due to the ListView control.  SourceGen has
    work-arounds for common operations like select-all, but saving and
-   restoring very large selections can take several seconds.
+   restoring very large selections can take several seconds.  For this
+   reason, selections over 5,000 lines are not restored.
 
 
 ## Tier 1 ##
-
- * Replace WinForms with WPF.  The bulk of the UI is built out of ListView,
-   and the WinForms ListView is slow and glitchy.  The hoped-for easy port
-   to Linux didn't materialize.  Time to change tracks.
 
  * Expand set of symbol definitions.  Need C64, Atari, others; what's there
    now is very Apple II-specific, because that's what I know.  (Frankly,
@@ -151,11 +140,6 @@ Contents:
    * Highlight overridden status flag entries.  Ideally highlight the
      non-default flags only.
 
- * Priority UI fixes (i.e. stuff that annoys me).
-   * If a multi-line note or comment is partially visible at the top of
-     the screen, any edit causes the view to be positioned so that the
-     entire note or comment is visible.
-
  * Periodic autosave to a temp file, in case something crashes.
 
 ## Tier 2 ##
@@ -235,6 +219,10 @@ Contents:
      from each other when the project is loaded.
 
  * Print feature.  Useful for printing a listing to PDF.
+
+ * Export to HTML feature.  Useful for posting a disassembly on the web
+   (but be mindful of copyright concerns).  Symbolic references can be
+   output as hyperlinks, can put a symbol table at the end, etc.
 
  * User interface regression tests.  The current regression tests only
    exercise the analyzer.
@@ -359,7 +347,7 @@ Contents:
    for an arbitrary selection.  (A keyboard shortcut that rotates through
    the various numeric forms might be sufficient.)
 
- * Some sort of "progress" indicator in the status bar.  Maybe an
+ * Some sort of "disassembly progress" indicator in the status bar.  Maybe an
    indication of code%, data%, inline-data%, uncategorized data%.
 
  * Provide a way to define generated data.  This is mostly useful when the
@@ -379,5 +367,3 @@ Contents:
 
  * Allow select-all and copy operations in the Symbols window.  This would
    allow extracting the full symbol table to a spreadsheet.
-
-
