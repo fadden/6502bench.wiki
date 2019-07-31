@@ -173,7 +173,7 @@ Contents:
    * Add a vertical bar with a graphical representation of the contents.
      Use different colors for code/data, notes, global labels, long comments.
    * Some of the info and error dialogs are hard to read.
-   * Add a "dark" UI theme.
+   * Add a "dark" UI theme.  (https://github.com/fadden/6502bench/issues/17)
 
  * UX improvements.
    * Improve the "find" feature.  Case-sensitivity, regex, incremental
@@ -199,6 +199,9 @@ Contents:
      try to shell-open a web page with an anchor string under Windows.)
    * Move the view to the last change when undo or redo is hit.  Alternatively,
      have a key that jumps to the location of the last thing you changed.
+     (See https://github.com/fadden/6502bench/issues/25 for discussion.)
+   * IntelliSense-style completion for symbols and constants.  Might be best
+     with augmented constant typing.  (See https://github.com/fadden/6502bench/issues/28)
 
  * Analyzer improvements.
    * Trace code across indirect jumps, e.g. "JMP (addr)", if we can determine
@@ -207,8 +210,9 @@ Contents:
      at page boundaries on the 6502.
    * Identify common patterns, like "LDA #<label / STA ZP / LDA #>label /
      STA ZP+1", and apply appropriate formats automatically.
+     (But see also https://github.com/fadden/6502bench/issues/21)
    * Add a jump-table recognizer that essentially code-hints every JMP
-     instruction in the selection.
+     instruction in the selection.  (See https://github.com/fadden/6502bench/issues/22)
 
  * Improve support for sharing exported symbols between projects.
    * Current approach requires a manual import, but can pull the symbols
