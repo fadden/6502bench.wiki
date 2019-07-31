@@ -201,7 +201,8 @@ Contents:
      have a key that jumps to the location of the last thing you changed.
      (See https://github.com/fadden/6502bench/issues/25 for discussion.)
    * IntelliSense-style completion for symbols and constants.  Might be best
-     with augmented constant typing.  (See https://github.com/fadden/6502bench/issues/28)
+     with more detailed annotation of constants.
+     (See https://github.com/fadden/6502bench/issues/28)
 
  * Analyzer improvements.
    * Trace code across indirect jumps, e.g. "JMP (addr)", if we can determine
@@ -212,7 +213,9 @@ Contents:
      STA ZP+1", and apply appropriate formats automatically.
      (But see also https://github.com/fadden/6502bench/issues/21)
    * Add a jump-table recognizer that essentially code-hints every JMP
-     instruction in the selection.  (See https://github.com/fadden/6502bench/issues/22)
+     instruction in the selection.  Run it automatically on the start of the
+     file when the project is first loaded.
+     (See https://github.com/fadden/6502bench/issues/22)
 
  * Improve support for sharing exported symbols between projects.
    * Current approach requires a manual import, but can pull the symbols
