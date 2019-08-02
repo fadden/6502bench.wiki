@@ -132,6 +132,9 @@ Contents:
    * Automatically scan for other string types, such as strings prefixed
      by length or null-terminated.  May require pre-scanning the data
      file to get decent performance.
+   * Include CR/LF in the definition of ASCII string data, so we don't
+     break on large chunks of data with EOL markers.  Modern assemblers
+     support inline escape sequences ("\n").
 
  * Easy UI tweaks.
    * When a line is selected, highlight the operands of lines that
