@@ -1,10 +1,26 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/08/02 1.3.0-dev1 ###
+New features:
+ * Added Apple /// SOS MLI inline call support.
+
+Other changes:
+ * Changed handling of BRK to treat it as a single-byte instruction with no operand.
+ * Broke all existing plugins by requiring explicit C# interface declarations.
+
+Bug fixes:
+ * Fixed copying of regression test data in MakeDist.
+ * Fixed "your plugin is hosed" dialog.
+
+
+
 ## 2019/07/29 1.2.0 ##
 
 ### 2019/07/21 1.2.0-beta1 ###
 Other changes:
  * Ported entire user interface from WinForms to WPF.
+
+
 
 ## 2019/04/19 1.1.0 ##
 Bug fixes:
@@ -40,6 +56,8 @@ Bug fixes:
 
 Other changes:
  * Added a "cross-assembler bugs & quirks" section to the manual.
+
+
 
 ## 2018/10/16 1.0.0 ##
 Bug fixes:
