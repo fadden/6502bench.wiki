@@ -110,10 +110,6 @@ Contents:
      is outside the ASCII range.  Could be global, could be custom.
 
  * Extension script enhancements.
-   * Generally figure out where these are going.  The current implementation
-     solves JSR/JSL inlining mostly as a proof of concept.  Probably want
-     to split scripts into multiple interfaces, and just publish the ones
-     that are supported -- no-op calls are expensive.
    * Scripted viewers: runtime scripts that format data is text or
      graphics when requested by the main app.  Useful for viewing sprites,
      Atari DVG, etc.
@@ -125,7 +121,7 @@ Contents:
      system parameter blocks.
    * Allow scripts to generate a wider variety of things, like EOL and
      multi-line comments.
-   * Define a way for scripts to indicate that they need a certain .sym65
+   * Define a way for scripts to indicate that they want a certain .sym65
      file, so we can notify the user if it isn't part of the project.
 
  * Expand DataAnalysis.AnalyzeUncategorized.
@@ -167,6 +163,10 @@ Contents:
      because, instead of reformatting an operand, we're actually replacing
      LDX/JSL with an arbitrary string.  Definitely something that would
      happen as part of asm generation, not in the on-screen code list.
+
+ * Macro generation from plugins.  Useful for Apple /// SOS MLI calls,
+   ProDOS 8 MLI calls, GS/OS calls, IIgs toolbox calls, etc.  The goal is
+   to match the way code was typically written by humans.
 
  * UI appearance improvements.  (The UI looks like somebody filled a
    piñata with Windows Forms and then smashed it open with an ugly stick.)
