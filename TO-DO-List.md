@@ -123,6 +123,8 @@ Contents:
      multi-line comments.
    * Define a way for scripts to indicate that they want a certain .sym65
      file, so we can notify the user if it isn't part of the project.
+   * Add functions for things like address-to-offset, so e.g. the ProDOS
+     plugin can locate the parameter block and apply formatting to it.
 
  * Expand DataAnalysis.AnalyzeUncategorized.
    * Automatically scan for other string types, such as strings prefixed
