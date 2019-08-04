@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/08/04 1.3.0-dev2 ###
+New features:
+ * Added partial support for ACME cross-assembler.
+
+Bug fixes:
+ * Minor UI fixes.
+
 ### 2019/08/02 1.3.0-dev1 ###
 New features:
  * Added Apple /// SOS MLI inline call support.
