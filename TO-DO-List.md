@@ -222,6 +222,11 @@ Contents:
      file when the project is first loaded.
      (See https://github.com/fadden/6502bench/issues/22)
 
+ * Code list improvements.
+   * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
+     Only applies to on-screen display, though we could add it to comment
+     field in generated asm code.
+
  * Improve support for sharing exported symbols between projects.
    * Current approach requires a manual import, but can pull the symbols
      directly out of another .dis65 project file.
