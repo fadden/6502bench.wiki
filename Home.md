@@ -6,6 +6,7 @@ Current plan:
    3. Try to figure PETSCII out.
    4. Add source generator that uses pseudo-ops from code list.
    5. HTML export (static page).
+   6. Add support for ACME.
 
 Fixes that might belong in 1.2.1:
  * https://github.com/fadden/6502bench/commit/ea92edd9d13c588ffc01d1f6fed1ea6b1066a9ad
