@@ -166,6 +166,26 @@ Contents:
      LDX/JSL with an arbitrary string.  Definitely something that would
      happen as part of asm generation, not in the on-screen code list.
 
+ * Incremental code analysis.  Changes that potentially affect the code flow
+   require the code analysis pass to be repeated.  For a large 65816 project
+   (think multi-megabyte SNES ROM) this could take hundreds of milliseconds.
+   * We can try to break the code into chunks (probably into fixed-size
+     blocks of N bytes, since we
+     can't do basic blocks until after we've done the analysis).  Create a
+     dependency graph describing which chunks affect which other chunks, and
+     how (branch in, self-modifying code, etc).  If the outputs of a chunk
+     change (added / changed / removed), we update the dependencies on the
+     target chunks and flag them for re-examination.  This is similar to
+     how the processor status flag tracking works, but at a coarse granularity,
+     and we would retain the analysis data between calls.
+   * Some code may be so tangled up that every change causes a substantial
+     re-analysis, and some operations (like adding/removing code entry point
+     hints) will be large.  Hopefully the very large projects will have a
+     lot of structure to them, and seismic code hint changes will be infrequent.
+   * This would likely make a full analysis pass slower because of the
+     additional work required.  Ideally that would usually be spent only
+     when the project is first loaded.
+
  * Macro generation from plugins.  Useful for Apple /// SOS MLI calls,
    ProDOS 8 MLI calls, GS/OS calls, IIgs toolbox calls, etc.  The goal is
    to match the way code was typically written by humans.
