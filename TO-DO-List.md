@@ -405,4 +405,5 @@ Contents:
    automatically.
 
  * Allow select-all and copy operations in the Symbols window.  This would
-   allow extracting the full symbol table to a spreadsheet.
+   allow extracting the full symbol table to a spreadsheet.  Alternatively,
+   just add a "copy to clipboard" button that outputs text and CSV.
