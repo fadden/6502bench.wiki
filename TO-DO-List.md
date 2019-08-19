@@ -39,22 +39,6 @@ Contents:
    * Group .EQ items by tag, so similar constants get grouped together.
      Maybe insert a full-line comment above a group?
 
- * Handle alternate character sets, e.g. PETSCII.  (I haven't worked with
-   Commodore systems before, so I don't actually know what needs to be
-   done here.)
-   * Option #1: create a single alternate global mapping, similar to what
-     assemblers seem to offer.  All "is it ASCII" actions work through
-     the map.  On output, assemblers that support maps can have the options
-     set and then just use plain ASCII, while others will output hex.
-   * Option #2: allow "normal ASCII" and "mapped ASCII", and identify the
-     map in the format descriptor.  The existing "high ASCII" support
-     could be re-implemented in terms of this; instead of the current
-     normal/high stuff we'd have normal/mapped.  (Could even have multiple
-     separate mappings applied to different parts of the file, if the
-     assemblers allow it.)
-   * Option #3: option #2 but with custom character-by-character mappings
-     rather than a few standard maps.
-
  * UI/UX improvements
    * Edit Operand should always allow you to edit the target label.  (May
      need to rework the "shortcut" concept.)
@@ -130,9 +114,6 @@ Contents:
    * Automatically scan for other string types, such as strings prefixed
      by length or null-terminated.  May require pre-scanning the data
      file to get decent performance.
-   * Include CR/LF in the definition of ASCII string data, so we don't
-     break on large chunks of data with EOL markers.  Modern assemblers
-     support inline escape sequences ("\n").
 
  * Easy UI tweaks.
    * When a line is selected, highlight the operands of lines that
@@ -228,7 +209,7 @@ Contents:
    * IntelliSense-style completion for symbols and constants.  Might be best
      with more detailed annotation of constants.
      (See https://github.com/fadden/6502bench/issues/28)
-   * The data operand editor should allow different types of arguments for
+   * The data operand editor should allow arguments other than hex for
      "fill" operations, e.g. ".fill 80,'*'" for a line of asterisks.
 
  * Analyzer improvements.
