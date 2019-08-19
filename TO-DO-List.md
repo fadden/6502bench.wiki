@@ -92,7 +92,7 @@ Contents:
      platform-specific.
 
  * Support additional assemblers.
-   * Identify other popular cross-assemblers.
+   * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/ ?).
    * Consider targeting a retro assembler.
    * Make it easier to add support for an assembler.  In an ideal world you
      could define one with some sort of syntax definition.
