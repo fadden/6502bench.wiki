@@ -75,16 +75,6 @@ Contents:
    * Could implement as one or several extension scripts.  Possibly
      platform-specific.
 
- * Support additional assemblers.
-   * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/ ?).
-   * Consider targeting a retro assembler.
-   * Make it easier to add support for an assembler.  In an ideal world you
-     could define one with some sort of syntax definition.
-   * Maybe add an "assembler" that just takes the formatting definitions
-     from the display list and uses that to generate source.  Easier than
-     copy/paste.  Unclear how useful this will be in practice, but it'd be
-     easier than a full "create asm definition from templates".
-
  * Symbol file enhancements.
    * We currently have "address" and "constant".  Might be useful to identify
      vectors (which are expected to point to code, making it easier to spot
@@ -232,6 +222,14 @@ Contents:
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
      Only applies to on-screen display, though we could add it to comment
      field in generated asm code.
+
+ * Support additional assemblers.
+   * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/ ?).
+   * Consider targeting a retro assembler.
+   * Maybe add an "assembler" that just takes the formatting definitions
+     from the display list and uses that to generate source.  Easier than
+     copy/paste.  Unclear how useful this will be in practice, but it'd be
+     easier than a full "create asm definition from templates".
 
  * Improve support for sharing exported symbols between projects.
    * Current approach requires a manual import, but can pull the symbols
