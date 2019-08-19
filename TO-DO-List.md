@@ -243,6 +243,9 @@ Contents:
      instruction in the selection.  Run it automatically on the start of the
      file when the project is first loaded.
      (See https://github.com/fadden/6502bench/issues/22)
+   * Add a project switch that changes the treatment of BRK from 1-byte to
+     2-byte.  (Any inline-BRK scripts would need to be modified to update
+     either the following data byte or set the operand format.)
 
  * Code list improvements.
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
