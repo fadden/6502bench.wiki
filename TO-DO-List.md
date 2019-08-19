@@ -346,6 +346,10 @@ Contents:
    * Add a "no auto labels" mode.  Instead of generating a label like "L1234",
      just reference an offset from the previous user-specified label.
      (Seems like a step in the wrong direction, but might be useful.)
+   * Output different pseudo-ops for constants and addresses (2-byte/3-byte).
+     (This is maintained internally, but all two-byte values currently just
+     turn into .dd2.)  This is desired by some assemblers, e.g. 64tass has
+     ".word" vs. ".addr".
 
  * Extension script goodies
    * Define a way to have shared code libraries.
