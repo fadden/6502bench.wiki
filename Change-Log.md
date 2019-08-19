@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/08/19 1.3.0-dev3 ###
+New features:
+ * Added support for multiple character encodings.
+    * Various parts of the UI updated to allow the encoding to be specified.
+    * Added C64 PETSCII and screen codes.
+    * Updated the string scanners to work with different encodings, and include control characters as valid string data (e.g. CR/LF).
+    * Updated the assembly source generators to output appropriate code.
+    * Made string and character operand delimiters configurable, so you can tell at a glance how something is encoded.
+
+Other changes:
+ * Updated cc65 for v2.18.  Tweaked 64tass output.
+
 ### 2019/08/04 1.3.0-dev2 ###
 New features:
  * Added partial support for ACME cross-assembler.
