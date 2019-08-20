@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/08/20 1.3.0-dev4 ###
+Other changes:
+ * Changed the way ASCII is handled in 64tass.
+
 ### 2019/08/19 1.3.0-dev3 ###
 New features:
  * Added support for multiple character encodings.
