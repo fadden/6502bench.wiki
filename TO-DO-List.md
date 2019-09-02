@@ -127,12 +127,17 @@ Contents:
      don't have to update stuff in tabs that aren't visible.  Doesn't
      help with code analysis or 24-bit xref generation, but that should
      be manageable.
-   * Need to figure out how to handle 16-bit address data ops, which form a
-     24-bit address by adding the data bank register.  (16-bit code ops
-     use the program bank register, which is fine.)  We probably can't
+   * Need to figure out how to handle 16-bit address data access ops, which form a
+     24-bit address by adding the data bank register.  (16-bit code ops like JSR/JMP
+     use the program bank register, which is easy.)  We probably can't
      track the value of B reliably, so we'll need some way to let the
      user specify what B should be, globally or by region.  Specify as an
      absolute number or (for IIgs OMF) a segment reference.
+   * Need to reduce the scope of symbols.  In a small program it's okay if
+     everything is essentially global, but in a larger program that gets
+     awkward.  We could break it down by bank, treating inter-bank symbols
+     as global and intra-bank symbols as local.  Requires generating multiple
+     source files.
    * Proper handling of MVN/MVP double-operand editing.  (We can tuck a
      format descriptor for the second operand inside, attaching it to the
      offset of the first operand byte.)
