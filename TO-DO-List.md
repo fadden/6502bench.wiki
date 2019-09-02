@@ -12,7 +12,7 @@ Contents:
 ## Known Issues ##
 
  * Working with very large selections (> 5K lines) can be
-   very slow.  This is due to the ListView control.  SourceGen has
+   very slow.  This is due to the WPF ListView control.  SourceGen has
    work-arounds for common operations like select-all, but saving and
    restoring very large selections can take several seconds.  For this
    reason, selections over 5,000 lines are not restored.
@@ -40,6 +40,10 @@ Contents:
      Maybe insert a full-line comment above a group?
 
  * UI/UX improvements
+   * Allow cut / copy / paste of long comments, notes, and pieces of
+     local variable tables.  Maybe have a way to "paste" an operand
+     format to make it easier to format multiple items.  This would
+     make user interaction more fluid.
    * Edit Operand should always allow you to edit the target label.  (May
      need to rework the "shortcut" concept.)
    * Make the max operand width configurable for the code list, so big
@@ -55,7 +59,7 @@ Contents:
      dense-hex items are shown.  Can be toggled with a keyboard shortcut.
 
  * Labeling improvements.
-   * Support non-unique local labels.  The label localizer can generate these,
+   * Support non-unique local address labels.  The label localizer can generate these,
      but we want to be able to enter them into the code list directly.
      One possibility is to allow specific names, like "loop" or "loop[0-9]"
      to be entered even when they're not unique.  The assembler would
