@@ -226,6 +226,11 @@ Contents:
    * Add a project switch that changes the treatment of BRK from 1-byte to
      2-byte.  (Any inline-BRK scripts would need to be modified to update
      either the following data byte or set the operand format.)
+   * During code analysis, keep track of in-project addresses that are
+     written to.  If the location turns out to be an immediate instruction
+     operand, assume that it's part of self-modifying code, and disable
+     the bits that try to be clever (e.g. ORA #$80 sets the N flag and
+     clears the Z flag).
 
  * Code list improvements.
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
@@ -328,7 +333,11 @@ Contents:
    and store to the other.  We don't have that, so the "before" address
    looks like it lives outside the file.  We can generate a map-edge symbol.
 
- * Analyzer tweaks
+ * Analyzer improvements.
+   * Speculative code hinting.  A human can look at `a9 40 85 02 20 ed fd` and
+     recognize 6502 code.  The computer should be able to manage it with a
+     reasonable degree of success.  The result would need to be displayed in a
+     way that is useful rather than distracting.
    * Propagate status flags back from RTS during code analysis.  Rarely useful.
    * Recognize and disassemble SWEET-16 code.
    * Support disassembly of relocatable object files (Merlin REL, CC65 .o).
