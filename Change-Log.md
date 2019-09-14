@@ -1,5 +1,23 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/09/13 1.3.0-dev6 ###
+New features:
+ * Added "export" to text or HTML.
+
+### 2019/09/09 1.3.0-dev5 ###
+New features:
+ * Added local variable tables.
+ * Reworked the instruction operand edit dialog.
+
+Other changes:
+ * "Smart" PLP handling is now optional.
+ * Highlight non-default flags.
+ * Tweaked PETSCII DCI handling.
+ * Reworked multi-encoding output in 64tass.
+
+Bug fixes:
+ * Fixed issue #47.
+
 ### 2019/08/20 1.3.0-dev4 ###
 Other changes:
  * Changed the way ASCII is handled in 64tass.
