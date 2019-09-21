@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/09/21 1.3.0-alpha1 ###
+Other changes:
+ * Added prefixes to symbol names in Apple II ROM .sym65.
+ * Improved operand edit dialogs.
+ * Changed split-address table formatter to also handle non-split tables.
+ * Apply platform/project symbols to Numeric/Address data items.
+ * Work around some assembler quirks.
+
+Bug fixes:
+ * Fix HTML output (wasn't being escaped).
+ * Prevent data formats from overlapping code formats.
+
 ### 2019/09/13 1.3.0-dev6 ###
 New features:
  * Added "export" to text or HTML.
