@@ -57,6 +57,8 @@ Contents:
      to provide context.
    * Show characters next to single-byte default-format operands if they're
      in the primary character encoding range (e.g. `LDA #$41 'A'`).
+   * The Project Symbols and Local Variable Table lists should be sortable
+     on multiple fields (especially Value).
 
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
