@@ -251,6 +251,12 @@ Contents:
      the bits that try to be clever (e.g. ORA #$80 sets the N flag and
      clears the Z flag).
 
+ * Code generation improvements.
+   * Some programs have short segments that are meant to be relocated, so you
+     want to .ORG to the new address, and then a little while later .ORG back
+     to the main code flow.  This situation could be detected automatically,
+     and appropriate "re-org" directives issued.
+
  * Code list improvements.
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
      Only applies to on-screen display, though we could add it to comment
