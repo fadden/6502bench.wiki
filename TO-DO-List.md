@@ -44,11 +44,19 @@ Contents:
      local variable tables.  Maybe have a way to "paste" an operand
      format to make it easier to format multiple items.  This would
      make user interaction more fluid.
-   * Edit Operand should always allow you to edit the target label.  (May
-     need to rework the "shortcut" concept.)
    * Make the max operand width configurable for the code list, so big
      string/dense-hex chunks don't strand your comments halfway across
      the screen.
+   * Add Shift+F3 as a "find backward" key, so you can go back if you
+     blow past the thing you were looking for.
+   * Double-click on opcode of code/data with platform/project symbol
+     operand should jump that equate directive.
+   * Sort the platform/project symbol list by something other than numeric
+     value.  Split it into constants and addresses.
+   * The References window entries should list the nearest prior label
+     to provide context.
+   * Show characters next to single-byte default-format operands if they're
+     in the primary character encoding range (e.g. `LDA #$41 'A'`).
 
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
@@ -67,10 +75,6 @@ Contents:
    * Auto-detection of loop labels.  Rename auto labels from "L1234" to
      "]LOOP" if the only references to it are short backward conditional
      branches.  Should be fast enough to do in the on-screen list.
-   * Local definition/redefinition of zero-page labels.  These are often used
-     as general-purpose variables, acting as a pointer in one function and a
-     counter in another, so giving them a single global name isn't helpful
-     in a large program.  Some sort of local / inline naming would be nice.
 
  * Add "file format recognizers".
    Simplest form looks at filename and bits of files, and sets default
@@ -80,6 +84,9 @@ Contents:
      platform-specific.
 
  * Symbol file enhancements.
+   * Add explicit lengths to platform and project symbol definitions.  This
+     makes it easy to identify accesses to all parts of multi-byte items,
+     with no ambiguity unless definitions overlap.
    * We currently have "address" and "constant".  Might be useful to identify
      vectors (which are expected to point to code, making it easier to spot
      lda #<thing / sta vector / lda #>thing / sta vector+1).
@@ -88,6 +95,10 @@ Contents:
      is outside the ASCII range.  Could be global, could be custom.
 
  * Extension script enhancements.
+   * Add functions for things like address-to-offset, so e.g. the ProDOS
+     plugin can locate the parameter block and apply formatting to it.
+   * Add label lookup, so code that wants to handle inline JSRs doesn't
+     have to have an address hard-coded into the script.
    * Scripted viewers: runtime scripts that format data is text or
      graphics when requested by the main app.  Useful for viewing sprites,
      Atari DVG, etc.
@@ -101,22 +112,20 @@ Contents:
      multi-line comments.
    * Define a way for scripts to indicate that they want a certain .sym65
      file, so we can notify the user if it isn't part of the project.
-   * Add functions for things like address-to-offset, so e.g. the ProDOS
-     plugin can locate the parameter block and apply formatting to it.
-
- * Expand DataAnalysis.AnalyzeUncategorized.
-   * Automatically scan for other string types, such as strings prefixed
-     by length or null-terminated.  May require pre-scanning the data
-     file to get decent performance.
 
  * Easy UI tweaks.
    * When a line is selected, highlight the operands of lines that
      reference it (similar to the current "highlight lines that the
      current line's operand references, but in reverse).
-   * Highlight overridden status flag entries.  Ideally highlight the
-     non-default flags only.
 
  * Periodic autosave to a temp file, in case something crashes.
+ * Allow files to be opened in "read-only mode" when they have significant
+   problems (possibly as a result of being created in a newer version).
+
+ * Add ".junk" and ".align" pseudo-ops.  Both indicate that a range of data
+   is meaningless, but the latter (which must end at 2^N-1) can generate an
+   alignment directive in some assemblers.  Depending on the details this
+   can result in a .bulk, .fill, or actual .align directive.
 
 ## Tier 2 ##
 
@@ -166,6 +175,11 @@ Contents:
      additional work required.  Ideally that would usually be spent only
      when the project is first loaded.
 
+ * Expand DataAnalysis.AnalyzeUncategorized.
+   * Automatically scan for other string types, such as strings prefixed
+     by length or null-terminated.  May require pre-scanning the data
+     file to get decent performance.
+
  * Macro generation from plugins.  Useful for Apple /// SOS MLI calls,
    ProDOS 8 MLI calls, GS/OS calls, IIgs toolbox calls, etc.  The goal is
    to match the way code was typically written by humans.
@@ -179,12 +193,17 @@ Contents:
      Use different colors for code/data, notes, global labels, long comments.
    * Some of the info and error dialogs are hard to read.
    * Add a "dark" UI theme.  (https://github.com/fadden/6502bench/issues/17)
+   * Add window with undo/redo history.  Click on an item to jump to the
+     offset of the first part of the change.
 
  * UX improvements.
    * Improve the "find" feature.  Case-sensitivity, regex, incremental
-     searching, "you have wrapped" dialog disable, choose direction.
+     searching, "you have wrapped" dialog disable, choose direction.  Should
+     be a floating window.
    * Add "problem finders".  Find the next line with a broken weak
      reference, or an external reference for which we have no symbol.
+     Better yet, have an (optional?) window that lists problems and lets you
+     jump to them by double-clicking on them.
    * Symbols window could have additional options, e.g. display the
      value in hex/dec, filter on exported symbols, etc.  Maybe a "is
      actually used" filter to screen out un-referenced platform symbols.
@@ -236,14 +255,11 @@ Contents:
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
      Only applies to on-screen display, though we could add it to comment
      field in generated asm code.
+   * Add signed decimal as a format, so we can `LDY #-1` instead of `LDY #$ff`.
 
  * Support additional assemblers.
    * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/ ?).
    * Consider targeting a retro assembler.
-   * Maybe add an "assembler" that just takes the formatting definitions
-     from the display list and uses that to generate source.  Easier than
-     copy/paste.  Unclear how useful this will be in practice, but it'd be
-     easier than a full "create asm definition from templates".
 
  * Improve support for sharing exported symbols between projects.
    * Current approach requires a manual import, but can pull the symbols
@@ -255,14 +271,10 @@ Contents:
 
  * Print feature.  Useful for printing a listing to PDF.
 
- * Export to HTML feature.  Useful for posting a disassembly on the web
-   (but be mindful of copyright concerns).  Symbolic references can be
-   output as hyperlinks, can put a symbol table at the end, etc.
-
  * User interface regression tests.  The current regression tests only
    exercise the analyzer.
 
- * The "disassembly" clipboard format could include the full dump of
+ * Exported text could include the full dump of
    the "bytes" field, not just the first few.  Useful for multi-byte
    data items like strings and dense hex.  Less important for .fill.
 
@@ -297,13 +309,6 @@ Contents:
      compare the output to the descrambled original.)  Might be better
      to just do this with pre-/post-SourceGen code.
 
- * Add a template-driven assembly code generation feature.  You can define
-   pseudo-ops and expression formats for the on-screen code list; with a
-   bit more effort this could be extended to source generation.  The output
-   is unlikely to run out of the box due to assembler quirks and bugs, but
-   this would provide a way for somebody to generate output for their
-   personal favorite assembler without requiring full support.
-
  * Support extracting data from archives and disk images.  This
    could be useful for extracting files directly from native disk formats,
    but also for things like arcade cabinet ROM image archives, where code
@@ -312,8 +317,8 @@ Contents:
    archive/image and perhaps a "load map" for multi-file items.
 
  * In-place editing of data items in the GUI, so you can edit a label
-   without having a dialog pop up.  This is a little hard to work because
-   all of the edit dialogs have multiple items, or a least a character count.
+   without having a dialog pop up.  This would be hard to make work for
+   anything but labels and comments.
 
  * Improve "recent files"
    * Make the count configurable.  Have some options for what appears in
@@ -341,13 +346,8 @@ Contents:
    * Propagate status flags back from RTS during code analysis.  Rarely useful.
    * Recognize and disassemble SWEET-16 code.
    * Support disassembly of relocatable object files (Merlin REL, CC65 .o).
-   * Notice when a .fill ends right at a page boundary, and generate an
-     "align" directive on the assumption that they're padding it out.
    * Auto-detection of compiled code.  For certain popular compilers we
      could identify prolog/epilog, variables, etc.
-   * Allow areas to be marked as "don't care".  Generate a .fill instruction,
-     and skip over them when comparing vs. the original binary.  Useful for
-     unused areas that were filled with garbage, e.g. for page alignment.
    * Handle address mirroring somehow.  For example, the Atari 2600
      uses the same RAM for $80-ff and $180-1ff.  (Not really sure what the
      diassembler should do with that knowledge.)
