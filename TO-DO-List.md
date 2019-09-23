@@ -258,6 +258,9 @@ Contents:
      want to .ORG to the new address, and then a little while later .ORG back
      to the main code flow.  This situation could be detected automatically,
      and appropriate "re-org" directives issued.
+   * Allow different pseudo-ops for constants and addresses.  Some assemblers
+     support this, e.g. cc65 has "=" for constants and ":=" for labels.  If
+     nothing else it makes the equate list easier to comprehend.
 
  * Code list improvements.
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
