@@ -349,6 +349,10 @@ Contents:
    and store to the other.  We don't have that, so the "before" address
    looks like it lives outside the file.  We can generate a map-edge symbol.
 
+ * UI improvements.
+   * Provide split-screen viewing, where different parts of the same file
+     can be viewed in adjacent windows.
+
  * Analyzer improvements.
    * Speculative code hinting.  A human can look at `a9 40 85 02 20 ed fd` and
      recognize 6502 code.  The computer should be able to manage it with a
