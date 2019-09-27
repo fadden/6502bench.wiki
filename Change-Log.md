@@ -1,5 +1,13 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2019/09/27 1.3.0 ##
+Other changes:
+ * Tweaked HTML output.
+
+Bug fixes:
+ * Various minor issues.
+
+
 ### 2019/09/21 1.3.0-alpha1 ###
 Other changes:
  * Added prefixes to symbol names in Apple II ROM .sym65.
