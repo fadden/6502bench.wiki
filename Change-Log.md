@@ -85,7 +85,7 @@ Bug fixes:
 ### 2019/07/21 1.2.0-beta1 ###
 Other changes:
  * Ported entire user interface from WinForms to WPF.
-
+ * Added crash handler that writes uncaught exceptions to CrashLog.txt.
 
 
 ## 2019/04/19 1.1.0 ##
