@@ -1,5 +1,10 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2019/10/01 1.3.1 ##
+Bug fixes:
+ * Fixed [issue #48](https://github.com/fadden/6502bench/issues/48).
+
+
 ## 2019/09/27 1.3.0 ##
 Other changes:
  * Tweaked HTML output.
