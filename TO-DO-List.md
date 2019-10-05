@@ -95,6 +95,9 @@ Contents:
    * Allow definition of non-ASCII character constants, e.g. CR=13 / LF=10,
      that will be used when an operand is formatted as ASCII but the value
      is outside the ASCII range.  Could be global, could be custom.
+   * Allow different symbols for reading and writing from an external address.
+     Useful for I/O registers, especially on Atari.  (Need to decide who wins
+     on an RMW op.)
 
  * Extension script enhancements.
    * Add functions for things like address-to-offset, so e.g. the ProDOS
@@ -388,9 +391,6 @@ Contents:
      depending on how things are configured.  With a Debug build and the
      sandbox disabled it works quite well, but we may be able to do better
      in a regular Release environment.
-
- * Allow different symbols for reading and writing from an external address.
-   Useful for I/O registers.  (Need to decide who wins on an RMW op.)
 
  * Allow arbitrary expressions in places that currently accept symbols
    (instruction and data operands).  This is straightforward to manage
