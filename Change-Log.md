@@ -1,5 +1,11 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2019/10/06 1.3.2 ##
+Bug fixes:
+ * Fixed [issue #49](https://github.com/fadden/6502bench/issues/49).
+ * Fixed [issue #51](https://github.com/fadden/6502bench/issues/51).
+
+
 ## 2019/10/01 1.3.1 ##
 Bug fixes:
  * Fixed [issue #48](https://github.com/fadden/6502bench/issues/48).
