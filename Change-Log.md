@@ -1,5 +1,13 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/10/08 1.4.0-dev1 ###
+New features:
+ * Platform and project symbols now have explicit widths.
+ * Extension script formatting capabilities have been expanded.
+
+Other changes:
+ * ProDOS 8 symbol file and script have been enhanced.
+
 ## 2019/10/06 1.3.2 ##
 Bug fixes:
  * Fixed [issue #49](https://github.com/fadden/6502bench/issues/49).
