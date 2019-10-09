@@ -270,6 +270,10 @@ Contents:
      Only applies to on-screen display, though we could add it to comment
      field in generated asm code.
    * Add signed decimal as a format, so we can `LDY #-1` instead of `LDY #$ff`.
+   * Allow greater flexibility on long-comment placement (e.g. let it appear
+     after an instruction instead of always coming before it).  Allow more
+     than one long comment per offset.  Allow blank lines in long comments to
+     appear without a leading ';' (i.e. let blank lines be blank lines).
 
  * Support additional assemblers.
    * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/ ?).
