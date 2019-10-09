@@ -234,6 +234,11 @@ Contents:
      (See https://github.com/fadden/6502bench/issues/28)
    * The data operand editor should allow arguments other than hex for
      "fill" operations, e.g. ".fill 80,'*'" for a line of asterisks.
+   * Allow operand to be formatted as partial numeric addresses.  So if you see
+     "LDA #$00" "LDX #$20", you can format both as parts of $2000, and let
+     the numeric operand resolver convert it to whatever symbol happens to
+     be at $2000.  There are various scenarios where this is more convenient
+     than entering a label.
 
  * Analyzer improvements.
    * Trace code across indirect jumps, e.g. "JMP (addr)", if we can determine
