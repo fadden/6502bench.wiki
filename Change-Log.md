@@ -1,5 +1,21 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/10/19 1.4.0-dev2 ###
+New features:
+ * Added .junk/.align directives.
+ * Added I/O-direction-specific symbol declarations.
+ * Added platform symbol address mirroring.
+ * Made 1-byte vs. 2-byte BRK a project property.
+ * Added "find previous".
+
+Other changes:
+ * Fully style main code list.  Added optional "dark" color scheme.
+ * Improved navigation back to a local variable entry.
+ * Changed the "quick set" combo boxes to have immediate actions.
+
+Bug fixes:
+ * Changed plugin symbol table handling to facilitate proper updates.
+
 ### 2019/10/08 1.4.0-dev1 ###
 New features:
  * Platform and project symbols now have explicit widths.
@@ -7,6 +23,7 @@ New features:
 
 Other changes:
  * ProDOS 8 symbol file and script have been enhanced.
+
 
 ## 2019/10/06 1.3.2 ##
 Bug fixes:
@@ -25,7 +42,6 @@ Other changes:
 
 Bug fixes:
  * Various minor issues.
-
 
 ### 2019/09/21 1.3.0-alpha1 ###
 Other changes:
