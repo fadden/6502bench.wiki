@@ -281,7 +281,9 @@ Contents:
      appear without a leading ';' (i.e. let blank lines be blank lines).
 
  * Support additional assemblers.
-   * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/ ?).
+   * Identify other popular cross-assemblers (maybe http://www.floodgap.com/retrotech/xa/
+     or https://github.com/docbacardi/dreamass ?  https://github.com/dasm-assembler/dasm
+     seems popular on Atari but doesn't support 65816.)
    * Consider targeting a retro assembler.
 
  * Improve support for sharing exported symbols between projects.
