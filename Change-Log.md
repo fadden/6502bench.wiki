@@ -1,5 +1,19 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/10/25 1.4.0-alpha1 ###
+New features:
+ * Added message list to show subtle problems.
+ * Added instruction chart.
+
+Other changes:
+ * Created Navigate menu, put some stuff there.
+ * Slightly improved the Info panel.
+ * Added inline data formatting and extension scripts to the tutorial.
+
+Bug fixes:
+ * Fixed embedded instruction edge case.
+ * Some status flag values were wrong.
+
 ### 2019/10/19 1.4.0-dev2 ###
 New features:
  * Added .junk/.align directives.
