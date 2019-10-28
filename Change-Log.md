@@ -1,5 +1,14 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/10/27 1.4.0-beta1 ###
+New features:
+ * Added read-only mode for projects with problems.
+ * Added "erase" as a platform symbol option.
+
+Other changes:
+ * Added Apple-1 symbols.
+ * Platform/project address symbols are now limited to positive 24-bit values.
+
 ### 2019/10/25 1.4.0-alpha1 ###
 New features:
  * Added message list to show subtle problems.
