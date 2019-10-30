@@ -1,5 +1,14 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2019/10/30 1.4.0 ##
+Other changes:
+ * Rearranged tutorial files, updated some text.
+ * Tweaked the "nearby label" finder to find DATA-1.
+ * Improved handling of "hidden" LV tables.
+
+Bug fixes:
+ * Crashing bug in selection management.
+
 ### 2019/10/27 1.4.0-beta1 ###
 New features:
  * Added read-only mode for projects with problems.
