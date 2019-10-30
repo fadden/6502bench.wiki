@@ -12,7 +12,7 @@ Contents:
 ## Known Issues ##
 
  * Working with very large selections (> 5K lines) can be
-   very slow.  This is due to the WPF ListView control.  SourceGen has
+   very slow.  This is due in part to the WPF ListView control.  SourceGen has
    work-arounds for common operations like select-all, but saving and
    restoring very large selections can take several seconds.  For this
    reason, selections over 5,000 lines are not restored.
@@ -24,11 +24,6 @@ Contents:
    now is very Apple II-specific, because that's what I know.  (Frankly,
    the Apple II definitions could use a little work too.)
 
- * Expand assembler output options
-   * Configure comment delimiter choices, e.g. box character.
-   * Consider making options like upper/lower case and label localization
-     assembler-specific.
-
  * Improve generated output
    * Aggregation of adjacent elements.  ".dd1 $00 / .dd1 $01" can be
      output as ".dd1 $00,$01".
@@ -38,6 +33,7 @@ Contents:
      it's not contained by the file.)
    * Group .EQ items by tag, so similar constants get grouped together.
      Maybe insert a full-line comment above a group?
+   * Configure comment delimiter choices, e.g. box character.
 
  * UI/UX improvements
    * Allow cut / copy / paste of long comments, notes, and pieces of
@@ -47,18 +43,14 @@ Contents:
    * Make the max operand width configurable for the code list, so big
      string/dense-hex chunks don't strand your comments halfway across
      the screen.
-   * Add Shift+F3 as a "find backward" key, so you can go back if you
-     blow past the thing you were looking for.
-   * Double-click on opcode of code/data with platform/project symbol
-     operand should jump that equate directive.
-   * Sort the platform/project symbol list by something other than numeric
-     value.  Split it into constants and addresses.
    * The References window entries should list the nearest prior label
      to provide context.
-   * Show characters next to single-byte default-format operands if they're
-     in the primary character encoding range (e.g. `LDA #$41 'A'`).
    * The Project Symbols and Local Variable Table lists should be sortable
      on multiple fields (especially Value).
+   * Add a vertical bar with a graphical representation of the contents.
+     Use different colors for code/data, notes, global labels, long comments.
+   * Improve the "find" feature.  Case-sensitivity, regex, incremental
+     searching, "you have wrapped" dialog disable.  Should be a floating window.
 
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
@@ -86,24 +78,14 @@ Contents:
      platform-specific.
 
  * Symbol file enhancements.
-   * Add explicit lengths to platform and project symbol definitions.  This
-     makes it easy to identify accesses to all parts of multi-byte items,
-     with no ambiguity unless definitions overlap.
    * We currently have "address" and "constant".  Might be useful to identify
      vectors (which are expected to point to code, making it easier to spot
      lda #<thing / sta vector / lda #>thing / sta vector+1).
    * Allow definition of non-ASCII character constants, e.g. CR=13 / LF=10,
      that will be used when an operand is formatted as ASCII but the value
      is outside the ASCII range.  Could be global, could be custom.
-   * Allow different symbols for reading and writing from an external address.
-     Useful for I/O registers, especially on Atari.  (Need to decide who wins
-     on an RMW op.)
 
  * Extension script enhancements.
-   * Add functions for things like address-to-offset, so e.g. the ProDOS
-     plugin can locate the parameter block and apply formatting to it.
-   * Add label lookup, so code that wants to handle inline JSRs doesn't
-     have to have an address hard-coded into the script.
    * Scripted viewers: runtime scripts that format data is text or
      graphics when requested by the main app.  Useful for viewing sprites,
      Atari DVG, etc.
@@ -124,13 +106,6 @@ Contents:
      current line's operand references, but in reverse).
 
  * Periodic autosave to a temp file, in case something crashes.
- * Allow files to be opened in "read-only mode" when they have significant
-   problems (possibly as a result of being created in a newer version).
-
- * Add ".junk" and ".align" pseudo-ops.  Both indicate that a range of data
-   is meaningless, but the latter (which must end at 2^N-1) can generate an
-   alignment directive in some assemblers.  Depending on the details this
-   can result in a .bulk, .fill, or actual .align directive.
 
 ## Tier 2 ##
 
@@ -180,6 +155,13 @@ Contents:
      additional work required.  Ideally that would usually be spent only
      when the project is first loaded.
 
+ * Multi-source output.  Large projects should be generated into multiple
+   source files.
+
+ * Expand assembler output options
+   * Consider making options like upper/lower case and label localization
+     assembler-specific.
+
  * Expand DataAnalysis.AnalyzeUncategorized.
    * Automatically scan for other string types, such as strings prefixed
      by length or null-terminated.  May require pre-scanning the data
@@ -189,30 +171,17 @@ Contents:
    ProDOS 8 MLI calls, GS/OS calls, IIgs toolbox calls, etc.  The goal is
    to match the way code was typically written by humans.
 
- * UI appearance improvements.  (The UI looks like somebody filled a
-   piñata with Windows Forms and then smashed it open with an ugly stick.)
-   * Make the "Info" window less horrible.
-   * The file and window icons look like they were thrown together in
-     a couple of minutes by somebody with no artistic ability.  (They were.)
-   * Add a vertical bar with a graphical representation of the contents.
-     Use different colors for code/data, notes, global labels, long comments.
-   * Some of the info and error dialogs are hard to read.
-   * Add a "dark" UI theme.  (https://github.com/fadden/6502bench/issues/17)
+ * UI/UX appearance improvements.
+   * Show characters next to single-byte default-format operands if they're
+     in the primary character encoding range (e.g. `LDA #$41 'A'`).
+   * Make a better SourceGen program icon.
+   * Improve info/error dialogs; some are hard to read.
    * Add window with undo/redo history.  Click on an item to jump to the
      offset of the first part of the change.
-
- * UX improvements.
-   * Improve the "find" feature.  Case-sensitivity, regex, incremental
-     searching, "you have wrapped" dialog disable, choose direction.  Should
-     be a floating window.
-   * Add "problem finders".  Find the next line with a broken weak
-     reference, or an external reference for which we have no symbol.
-     Better yet, have an (optional?) window that lists problems and lets you
-     jump to them by double-clicking on them.
    * Symbols window could have additional options, e.g. display the
      value in hex/dec, filter on exported symbols, etc.  Maybe a "is
      actually used" filter to screen out un-referenced platform symbols.
-   * Code and data that runs off the end of a bank should have its
+   * Code and data that runs off the end of a bank should have their
      address shown in red, especially on non-65816.  (It currently flows
      into the next bank.)
    * Keyboard shortcut to rotate through operand states.  Would be a
@@ -252,9 +221,6 @@ Contents:
      instruction in the selection.  Run it automatically on the start of the
      file when the project is first loaded.
      (See https://github.com/fadden/6502bench/issues/22)
-   * Add a project switch that changes the treatment of BRK from 1-byte to
-     2-byte.  (Any inline-BRK scripts would need to be modified to update
-     either the following data byte or set the operand format.)
    * During code analysis, keep track of in-project addresses that are
      written to.  If the location turns out to be an immediate instruction
      operand, assume that it's part of self-modifying code, and disable
@@ -377,9 +343,6 @@ Contents:
    * Support disassembly of relocatable object files (Merlin REL, CC65 .o).
    * Auto-detection of compiled code.  For certain popular compilers we
      could identify prolog/epilog, variables, etc.
-   * Handle address mirroring somehow.  For example, the Atari 2600
-     uses the same RAM for $80-ff and $180-1ff.  (Not really sure what the
-     diassembler should do with that knowledge.)
    * Add a peephole optimizer to suggest improvements.  (This is not really
      the way a disassembler should be used, but we do have enough data to
      identify some common situations.)
