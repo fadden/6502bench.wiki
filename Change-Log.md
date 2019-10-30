@@ -41,7 +41,7 @@ New features:
  * Added "find previous".
 
 Other changes:
- * Fully style main code list (issue #50).  Added optional "dark" color scheme.
+ * Fully style main code list ([issue #50](https://github.com/fadden/6502bench/issues/50)).  Added optional "dark" color scheme.
  * Improved navigation back to a local variable entry.
  * Changed the "quick set" combo boxes to have immediate actions.
 
