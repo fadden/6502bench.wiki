@@ -16,6 +16,8 @@ Contents:
    work-arounds for common operations like select-all, but saving and
    restoring very large selections can take several seconds.  For this
    reason, selections over 5,000 lines are not restored.
+ * Sometimes banging on undo/redo quickly will leave you scrolled to the
+   bottom of the code list.  Possibly due to a command-handling race in WPF.
 
 
 ## Tier 1 ##
