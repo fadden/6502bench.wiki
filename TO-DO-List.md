@@ -18,6 +18,11 @@ Contents:
    reason, selections over 5,000 lines are not restored.
  * Sometimes banging on undo/redo quickly will leave you scrolled to the
    bottom of the code list.  Possibly due to a command-handling race in WPF.
+ * Sometimes the program stalls for a bit after updating the application
+   settings.  This is because it's querying the installed assemblers, and it
+   appears that recent (2019-ish) changes to Win10's built-in anti-malware
+   system can take a second or so to verify that the assemblers haven't gone
+   bad.  This is especially pronounced for cc65, which has multiple binaries.
 
 
 ## Tier 1 ##
