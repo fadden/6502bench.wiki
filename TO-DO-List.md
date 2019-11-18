@@ -22,7 +22,8 @@ Contents:
    settings.  This is because it's querying the installed assemblers, and it
    appears that recent (2019-ish) changes to Win10's built-in anti-malware
    system can take a second or so to verify that the assemblers haven't gone
-   bad.  This is especially pronounced for cc65, which has multiple binaries.
+   bad.  This is especially pronounced for cc65, which has multiple binaries,
+   but it only seems to happen the first time it's used.
 
 
 ## Tier 1 ##
