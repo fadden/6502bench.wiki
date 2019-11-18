@@ -52,8 +52,6 @@ Contents:
      the screen.
    * The References window entries should list the nearest prior label
      to provide context.
-   * The Project Symbols and Local Variable Table lists should be sortable
-     on multiple fields (especially Value).
    * Add a vertical bar with a graphical representation of the contents.
      Use different colors for code/data, notes, global labels, long comments.
    * Improve the "find" feature.  Case-sensitivity, regex, incremental
