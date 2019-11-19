@@ -1,5 +1,20 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/11/19 1.5.0-dev1 ###
+New features:
+ * Added non-unique local labels.
+ * Added label annotations.
+ * Added "go to last change".
+
+Other changes:
+ * Added "apply platform symbols" experiment.
+ * Added "discard changes?" confirmation to project properties editor.
+ * Tweaked line-folding code.
+
+Bug fixes:
+ * Added workaround for [GridSplitter lockup](https://github.com/fadden/6502bench/issues/52).
+
+
 ## 2019/10/30 1.4.0 ##
 Other changes:
  * Rearranged tutorial files, updated some text.
