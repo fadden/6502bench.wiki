@@ -13,6 +13,7 @@ Other changes:
 
 Bug fixes:
  * Added workaround for [GridSplitter lockup](https://github.com/fadden/6502bench/issues/52).
+ * Fix output of local variables that start with '_' in 64tass output.
 
 
 ## 2019/10/30 1.4.0 ##
