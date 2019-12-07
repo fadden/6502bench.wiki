@@ -1,5 +1,11 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/12/07 1.5.0-dev2 ###
+New features:
+ * Added visualization generator interface to extension scripts.
+ * Added scripts for Apple II bitmaps, Atari 2600 graphics, and C64 sprites.
+ * Added display of code/data/junk percentages to status bar.
+
 ### 2019/11/19 1.5.0-dev1 ###
 New features:
  * Added non-unique local labels.
