@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/12/26 1.5.0-dev3 ###
+New features:
+ * Added animated visualizations.
+ * Added GIF generation to HTML exporter.
+ * Made "bulk" data formatting more configurable.
+ * Updated "set address" to operate on ranges.
+
 ### 2019/12/07 1.5.0-dev2 ###
 New features:
  * Added visualization generator interface to extension scripts.
