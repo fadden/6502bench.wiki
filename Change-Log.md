@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2019/01/14 1.5.0-alpha1 ###
+New features:
+ * Added file concatenation tool.
+ * Added file slicer tool.
+
+Other changes:
+ * Updated project file format to improve diffs.
+ * Various UI improvements.
+
+Bug fixes:
+ * Fixed various local variable table issues.
+
 ### 2019/12/26 1.5.0-dev3 ###
 New features:
  * Added animated visualizations.
