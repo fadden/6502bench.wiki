@@ -1,6 +1,13 @@
 A detailed log of changes, in reverse chronological order.
 
-### 2019/01/14 1.5.0-alpha1 ###
+## 2020/01/27 1.5.0 ##
+New features:
+ * Added Apple II shape table visualizer.
+
+Bug fixes:
+ * Various minor issues.
+
+### 2020/01/14 1.5.0-alpha1 ###
 New features:
  * Added file concatenation tool.
  * Added file slicer tool.
