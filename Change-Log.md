@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/03/12 1.6.0-dev1 ###
+New features:
+ * Added wireframe visualization.
+
+Other changes:
+ * Added "sprite sheets" to Apple II hi-res visualizer.
+ * Minor UI improvements.
+
+Bug fixes:
+ * Corrected handling of no-op .ORG directives.
+
+
 ## 2020/01/27 1.5.0 ##
 New features:
  * Added Apple II shape table visualizer.
