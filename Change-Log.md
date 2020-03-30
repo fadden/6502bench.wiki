@@ -1,5 +1,16 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/03/24 1.6.0-alpha1 ###
+New features:
+ * Allow custom colors in Notes.
+
+Other changes:
+ * Added a progress bar to HTML export.
+
+Bug fixes:
+ * Corrected project/platform cross-references.
+ * Work around Merlin32 issue.
+
 ### 2020/03/12 1.6.0-dev1 ###
 New features:
  * Added wireframe visualization.
