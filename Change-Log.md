@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2020/03/30 1.6.0 ##
+Bug fixes:
+ * Various minor issues.
+
 ### 2020/03/24 1.6.0-alpha1 ###
 New features:
  * Allow custom colors in Notes.
@@ -9,7 +13,7 @@ Other changes:
 
 Bug fixes:
  * Corrected project/platform cross-references.
- * Work around Merlin32 issue.
+ * Work around Merlin 32 issue.
 
 ### 2020/03/12 1.6.0-dev1 ###
 New features:
