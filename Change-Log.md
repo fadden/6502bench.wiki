@@ -1,5 +1,18 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/05/15 1.7.0-dev1 ###
+New features:
+ * Added visualization generator for Atari AVG.
+ * Added visualization generator for NES pattern tables.
+
+Other changes:
+ * Show "idx" for indexed accesses in References window.
+ * Double-clicking on project properties opens editor with correct
+   field selected.
+
+Bug fixes:
+ * Minor fixes to code analysis, cross-reference generation, and ACME asm.
+
 ## 2020/03/30 1.6.0 ##
 Bug fixes:
  * Various minor issues.
