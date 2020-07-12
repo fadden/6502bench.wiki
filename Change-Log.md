@@ -1,5 +1,26 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/07/11 1.7.0-dev2 ###
+New features:
+ * Added ability to set the value of the Data Bank Register ('B').
+ * Added "smart PLB" feature that handles common code patterns.
+ * Added Apple IIgs OMF viewer and converter.
+ * Added option to retain and use OMF relocation data when mapping operand to symbols. (Experimental)
+ * Added "export" button to visualization editor.
+
+Other changes:
+ * Improved GS/OS call recognition and formatting.
+ * Added Cxxx I/O locations in bank $e0 for Apple IIgs.
+ * Separated Apple Disk ][ I/O addresses into new .sym65.
+ * Updated A2-HP-CDA example.
+ * Minor performance tweak to data analysis (big impact on large files).
+ * Reworked regression tests to split 6502 and 65816 code.
+ * Added Navigate > Jump to Operand (same as double-click on opcode).
+ * Migrated from VS 2017 CE to VS 2019 CE.  (No meaningful changes.)
+
+Bug fixes:
+ * Fixed bugs in analysis and generation of 65816 code.
+
 ### 2020/05/15 1.7.0-dev1 ###
 New features:
  * Added visualization generator for Atari AVG.
