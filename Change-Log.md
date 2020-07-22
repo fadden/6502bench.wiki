@@ -1,5 +1,21 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/07/22 1.7.0-alpha1 ###
+New features:
+ * Added operand wrap length option to app settings.
+ * Added File > Reload External Files.
+
+Other changes:
+ * Added OMF conversion options: disable per-segment comments; offset segment by $0100.
+ * Change un-smart PLP handling for 65816.
+ * Tweaked default column widths for clipboard and Export.
+ * Renamed PluginDll directory to PluginDllCache.
+ * Expanded SGEC: support notes and long comments; added export feature.
+ * Added more GS/OS constants.
+
+Bug fixes:
+ * Fixed crash associated with computer suspending while project open.
+
 ### 2020/07/11 1.7.0-dev2 ###
 New features:
  * Added ability to set the value of the Data Bank Register ('B').
