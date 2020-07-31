@@ -1,5 +1,11 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2020/07/30 1.7.0 ##
+Other changes:
+ * Disabled "smart PLP" by default.
+ * Updated DOS 3.3 symbols.
+ * Expanded "apply platform symbols" feature.
+
 ### 2020/07/22 1.7.0-alpha1 ###
 New features:
  * Added operand wrap length option to app settings.
