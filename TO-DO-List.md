@@ -2,12 +2,12 @@
 
 Contents:
  * [Known Issues](#known-issues)
- * [Main Window UI/UX](#mainwin-ui)
+ * [Main Window UI/UX](#mainwin-window-ui-ux)
  * [Analysis](#analysis)
- * [Source Code Generation](#source-gen)
- * [Project Management](#project-mgmt)
- * [External Files (Extension Scripts and Symbol Files)](#external)
- * [Miscellaneous](#misc)
+ * [Source Code Generation](#source-code-generation)
+ * [Project Management](#project-management)
+ * [External Files (Extension Scripts and Symbol Files)](#external-files)
+ * [Miscellaneous](#miscellaneous)
 
 ## Known Issues ##
 
