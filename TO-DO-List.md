@@ -301,6 +301,10 @@ Contents:
 
 ## Source Code Generation ##
 
+ * Provide a way to send extra arguments to the assembler.  Might need
+   to be per-project rather than general asm config.
+   (Can be done with .BAT; see https://github.com/fadden/6502bench/issues/81)
+
 ### Cross-Assembler Source Code ###
 
  * Aggregation of adjacent elements.  ".dd1 $00 / .dd1 $01" can be
