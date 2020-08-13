@@ -1,5 +1,10 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/08/13 1.7.1 ###
+Other changes:
+ * Added new symbols to Applesoft and F8ROM lists.
+ * Added "no-table" mode to Applesoft shape table visualizer.
+
 ## 2020/07/30 1.7.0 ##
 Other changes:
  * Disabled "smart PLP" by default.
