@@ -1,5 +1,16 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/08/23 1.7.2-dev1 ###
+New features:
+ * Added Apple II screen memory chart tool.
+
+Other changes:
+ * Updated Apple II symbol files and visualizers.
+ * Updated Apple /// symbols files and extension scripts.
+
+Bug fixes:
+ * Corrected analyzer's handling of BRKs.
+
 ### 2020/08/13 1.7.1 ###
 Other changes:
  * Added new symbols to Applesoft and F8ROM lists.
