@@ -137,7 +137,9 @@ Contents:
  * Enable "define project symbol" for constants.
  * Intellisense-style auto-complete of symbol names.
  * Improve the "find" feature.  Case-sensitivity, regex, incremental
-   searching, "you have wrapped" dialog disable.  Should be a floating window.
+   searching, "you have wrapped" dialog disable.  Normalize string
+   delimiters so searching for "'A'" finds 'A', "A", ‘A’, etc.
+   Should be a floating window.
  * Proper handling of MVN/MVP double-operand editing.  (We can tuck a
    format descriptor for the second operand inside, attaching it to the
    offset of the first operand byte.)
@@ -195,6 +197,9 @@ Contents:
    disabled ("you don't have an even number of items selected").
  * Make the box character for long comments configurable.  Provide a
    way to generate a row of asterisks (or whatever) in a non-boxed comment.
+ * "Navigate to last change" jumps to offset 0 for things like project
+   property changes that don't have an offset.  Should probably jump
+   to the previous change instead.
 
 ### Visualizations ###
 
