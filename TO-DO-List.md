@@ -93,7 +93,7 @@ Contents:
    e.g. "#Ctrl+R" vs. "#$92"
  * Figure out why renaming a label is blowing out DisplayList virtualization
    (WPF-specific).
- * Replace WPF ListView with custom control.
+ * Replace WPF ListView with custom control.  Some advantages:
    * Can retrieve and restore selection quickly (LV SelectedItems is wrong).
    * Avoid some INotifyCollectionChanged / INotifyPropertyChanged traffic.
    * Avoid CodeListItemStyle shenanigans.
