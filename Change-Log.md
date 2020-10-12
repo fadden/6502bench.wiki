@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/10/11 1.7.3-dev1 ###
+New features:
+ * Added support for W65C02S (65C02 with Rockwell and WDC extensions).
+
 ### 2020/09/24 1.7.2 ###
 Other changes:
  * Added screen holes to Apple II memory chart.
