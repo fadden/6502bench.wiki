@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/10/18 1.7.3-dev2 ###
+New features:
+ * Improved handling of C64 PRG files.
+
+Other changes:
+ * Renamed "hints" to "analyzer tags".
+
 ### 2020/10/11 1.7.3-dev1 ###
 New features:
  * Added support for W65C02S (65C02 with Rockwell and WDC extensions).
