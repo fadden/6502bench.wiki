@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2020/10/23 1.7.3 ###
+Other changes:
+ * Finished refactoring regression tests to better support 8-bit-only assemblers.
+
 ### 2020/10/18 1.7.3-dev2 ###
 New features:
  * Improved handling of C64 PRG files.
