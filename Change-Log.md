@@ -1,5 +1,16 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/06/08 1.7.4 ###
+Other changes:
+ * Export to HTML 5 (was XHTML).
+ * Moved tutorial to web site, added screen shots.
+ * Split Apple IIgs I/O definitions into $E0/$E1 banks.
+
+Bug fixes:
+ * Corrected last offset calculation in Apple II hi-res visualizer (issue #94).
+ * Fixed 24-bit MULTI_MASK, added test.
+ * Minor UI fixes.
+
 ### 2020/10/23 1.7.3 ###
 Other changes:
  * Finished refactoring regression tests to better support 8-bit-only assemblers.
