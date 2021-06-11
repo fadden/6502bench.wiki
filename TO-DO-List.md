@@ -301,6 +301,10 @@ Contents:
    support this, e.g. cc65 has "=" for constants and ":=" for labels.  If
    nothing else it makes the equate list easier to comprehend.
  * Finish W65C02 support (currently ignores the ZP arg for BBR/BBS).
+ * Improve handling of dummy branches, e.g. start of Apple II serial card
+   firmware.  The branch is never taken; it just conceals an embedded
+   instruction.  This causes an auto-label to be generated.  In generated
+   source code the auto-label is output but never referenced.
 
  * Speculative code hinting.  A human can look at `a9 40 85 02 20 ed fd` and
    recognize 6502 code.  The computer should be able to manage it with a
@@ -345,9 +349,12 @@ Contents:
    to $2000, then the code at $1000 that references $1020 should get
    a "before" label of some sort.  (It currently gets a hex addr because
    it's not contained by the file.)
- * Group .EQ items by tag, so similar constants get grouped together.
-   Maybe insert a full-line comment above a group?  Can also group
-   items by which platform file they came out of.
+ * Improve output of equates at the top of the file.
+   * Group .EQ items by tag, so similar constants get grouped together.
+     Maybe insert a full-line comment above a group?  Can also group
+     items by which platform file they came out of.
+   * Provide a way to freely order equates and intersperse long comments.
+     (Examples where this could be handy: Nintendo SMB, Apple II SSC.)
  * Macro generation from plugins.  Useful for Apple /// SOS MLI calls,
    ProDOS 8 MLI calls, GS/OS calls, IIgs toolbox calls, etc.  The goal is
    to match the way code was typically written by humans.  This is a
