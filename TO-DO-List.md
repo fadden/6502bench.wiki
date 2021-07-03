@@ -124,6 +124,7 @@ Contents:
  * Symbols window could have additional options, e.g. display the
    value in hex/dec, filter on exported symbols, etc.  Maybe a "is
    actually used" filter to screen out un-referenced platform symbols.
+ * Grey out symbols that aren't referenced.
 
 ### Info Window ###
 
