@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/07/04 1.7.5-dev1 ###
+New features:
+ * Added symbol set for Oric Atmos (pull req #95).
+
+Bug fixes:
+ * Tightened .sym65 label parsing.
+
 ### 2021/06/08 1.7.4 ###
 Other changes:
  * Export to HTML 5 (was XHTML).
