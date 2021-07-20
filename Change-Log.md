@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/07/20 1.7.5-dev2 ###
+Bug fixes:
+ * Fixed width limitation in local variable editor (issue #96).
+
 ### 2021/07/04 1.7.5-dev1 ###
 New features:
  * Added symbol set for Oric Atmos (pull req #95).
