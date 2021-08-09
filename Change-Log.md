@@ -1,5 +1,14 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/08/09 1.7.5-dev4 ###
+Other changes:
+ * Allow single-character DCI strings (issue #102).
+
+Bug fixes:
+ * Fixed arrow key behavior in code list (issue #105).  Fixed
+   some related focus issues.
+ * Fixed 64tass code gen edge case (",k") (issue #104).
+
 ### 2021/08/01 1.7.5-dev3 ###
 New features:
  * Added symbols for Super Nintendo Entertainment System (SNES).
