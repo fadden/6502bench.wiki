@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2021/08/16 1.7.5 ##
+Other changes:
+ * Fixed keyboard focus after deletion of selected item.
+
+Bug fixes:
+ * Fixed DCI string edge case.
+
 ### 2021/08/09 1.7.5-dev4 ###
 Other changes:
  * Allow single-character DCI strings (issue #102).
@@ -33,7 +40,8 @@ New features:
 Bug fixes:
  * Tightened .sym65 label parsing.
 
-### 2021/06/08 1.7.4 ###
+
+## 2021/06/08 1.7.4 ##
 Other changes:
  * Export to HTML 5 (was XHTML).
  * Moved tutorial to web site, added screen shots.
@@ -44,7 +52,8 @@ Bug fixes:
  * Fixed 24-bit MULTI_MASK, added test.
  * Minor UI fixes.
 
-### 2020/10/23 1.7.3 ###
+
+## 2020/10/23 1.7.3 ##
 Other changes:
  * Finished refactoring regression tests to better support 8-bit-only assemblers.
 
@@ -59,7 +68,8 @@ Other changes:
 New features:
  * Added support for W65C02S (65C02 with Rockwell and WDC extensions).
 
-### 2020/09/24 1.7.2 ###
+
+## 2020/09/24 1.7.2 ##
 Other changes:
  * Added screen holes to Apple II memory chart.
  * Show "ptr" for pointer use in cross-reference table.
@@ -80,10 +90,12 @@ Other changes:
 Bug fixes:
  * Corrected analyzer's handling of BRKs.
 
-### 2020/08/13 1.7.1 ###
+
+## 2020/08/13 1.7.1 ##
 Other changes:
  * Added new symbols to Applesoft and F8ROM lists.
  * Added "no-table" mode to Applesoft shape table visualizer.
+
 
 ## 2020/07/30 1.7.0 ##
 Other changes:
@@ -140,6 +152,7 @@ Other changes:
 
 Bug fixes:
  * Minor fixes to code analysis, cross-reference generation, and ACME asm.
+
 
 ## 2020/03/30 1.6.0 ##
 Bug fixes:
