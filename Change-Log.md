@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/10/16 v1.8.0-dev2 ###
+New features:
+ * Added "uninitialized data" pseudo-op.
+ * Added quick-set button to delimiter configuration tab in app settings.
+ * Added "daily tips" to start screen.
+ * Added "remove formatting" action.
+ * Added "StdInline" extension script, for common inline data formats.
+ * Show line/byte counts in Info window when multiple lines are selected.
+
+Bug fixes:
+ * Fixed a few issues introduced with the address region changes.
+
 ### 2021/10/08 v1.8.0-dev1 ###
 New features:
  * Reworked the way addresses are handled (issue #107):
