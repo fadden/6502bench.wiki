@@ -1,5 +1,13 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/10/23 v1.8.0-alpha1 ###
+Bug fixes:
+ * Fixed a crash when editing a .arend line.
+
+Other changes:
+ * Updated reference manual formatting.
+ * Minor UI tweaks.
+
 ### 2021/10/16 v1.8.0-dev2 ###
 New features:
  * Added "uninitialized data" pseudo-op.
