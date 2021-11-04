@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/11/04 v1.8.0-beta1 ###
+New features:
+ * Added Atari DVG visualizer.
+
+Bug fixes:
+ * Fixed handling of trailing backslash in comments.
+ * Fixed long pause when using keyboard after selection jump.
+
+Other changes:
+ * Added offset field to PlSymbol.  Updated StdInline to work correctly
+   with address overlays.
+
 ### 2021/10/23 v1.8.0-alpha1 ###
 Bug fixes:
  * Fixed a crash when editing a .arend line.
