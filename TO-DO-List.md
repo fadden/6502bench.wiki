@@ -161,7 +161,8 @@ Contents:
    waiting until the dialog closes.  This would create a new undo item
    every time Apply was hit, which might be useful.
  * The data operand editor should allow arguments other than hex for
-   "fill" operations, e.g. ".fill 80,'*'" for a line of asterisks.
+   the data argument in "fill" operations, e.g. ".fill 80,'*'" for a line of
+   asterisks.  Would also be good to allow hex for the count argument.
  * Make the data operand editor a bit smarter about selecting appropriate
    defaults when formatting strings.  Add a shortcut to make selection
    and formatting of strings easier.
