@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2021/11/14 v1.8.0 ##
+Bug fixes:
+ * Fixed minor crash.
+
+Other changes:
+ * Minor changes to samples, tips, Apple II symbols.
+
 ### 2021/11/04 v1.8.0-beta1 ###
 New features:
  * Added Atari DVG visualizer.
@@ -46,6 +53,7 @@ Other changes:
 Bug fixes:
  * Fixed resize crash (issue #108).
  * Fixed editing of high-ASCII L1 strings (issue #110).
+
 
 ## 2021/08/16 1.7.5 ##
 Other changes:
