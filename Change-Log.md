@@ -1,5 +1,10 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2021/12/02 v1.8.1-dev1 ###
+New features:
+ * Highlight operands that refer to the currently-selected line.
+ * Highlight operands that refer to the selected Local Variable Table entry.
+
 ## 2021/11/14 v1.8.0 ##
 Bug fixes:
  * Fixed minor crash.
