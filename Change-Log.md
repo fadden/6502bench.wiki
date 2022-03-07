@@ -1,5 +1,16 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2022/03/07 v1.8.2 ##
+Bug fixes:
+ * Reworked editing of project symbols from the instruction operand editor.
+
+### 2022/02/28 v1.8.2-dev1 ###
+Bug fixes:
+ * Fixed crash when editing project symbols.
+
+Other changes:
+ * Updated project for VS Community 2022.
+
 ## 2022/01/22 v1.8.1 ##
 Bug fixes:
  * Fixed display of non-addressable symbols in HTML export.
