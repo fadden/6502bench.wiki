@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2022/05/01 v1.8.3-dev3 ###
+New features:
+ * Added fonts and sprite sheets to C64 sprite visualizer.
+
+### 2022/04/29 v1.8.3-dev2 ###
+Bug fixes:
+ * Fixed crash in font picker.
+
+### 2022/04/06 v1.8.3-dev1 ###
+Bug fixes:
+ * Fixed crash in OMF converter tool.
+
 ## 2022/03/07 v1.8.2 ##
 Bug fixes:
  * Reworked editing of project symbols from the instruction operand editor.
