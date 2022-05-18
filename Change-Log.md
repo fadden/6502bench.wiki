@@ -1,5 +1,6 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2022/05/18 v1.8.3 ##
 ### 2022/05/01 v1.8.3-dev3 ###
 New features:
  * Added fonts and sprite sheets to C64 sprite visualizer.
