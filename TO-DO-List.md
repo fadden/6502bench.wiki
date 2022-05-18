@@ -135,7 +135,7 @@ Contents:
 
 ### Actions and Editors ###
 
- * Streamline the data operand editor.
+ * Improve the data operand editor:
    * Need an easier way to set single-operand stuff.
    * Need an easier way to set target labels (similar to the way the
      instruction operand editor works), perhaps as an "add label"
@@ -143,10 +143,33 @@ Contents:
    * Consider switching to single-byte automatically when a symbol is
      typed.  (This is the opposite of the previous item; order of
      operations may matter.)
-   * Have an option to set a code start point at the target of an address (#126).
+   * Split "Address" into "Data Address and "Code
+     Address".  The latter applies a code entry point hint to the target
+     address so you don't have to go through and add them by hand.  (cf. #126)
+   * Allow arguments other than hex for
+     the data argument in "fill" operations, e.g. ".fill 80,'*'" for a line of
+     asterisks.  Would also be good to allow hex for the count argument.
+     See https://github.com/fadden/6502bench/issues/116
+   * Be a bit smarter about selecting appropriate
+     defaults when formatting strings.  Add a shortcut to make selection
+     and formatting of strings easier.
+     (See https://github.com/fadden/6502bench/issues/70)
  * Streamline instruction operand editor: don't open a separate dialog
    to edit a line label.  Maybe just show the operand target line and
    invite them to update the label in place?
+ * Improve Format Address Table (cf. https://github.com/fadden/6502bench/issues/130):
+   * Look for matches with platform/project symbols for external addresses.
+     Show these in the preview, and generate symbolic references to them
+    when the table is formatted.
+   * Add another checkbox (yikes!) that causes new project symbols ("ETxxxx")
+     to be generated for external addresses that don't have an associated symbol.
+   * Show a warning (probably in the label preview window) when the labels we're
+     about to generate would end up hidden inside an existing multi-byte data area.
+     Maybe don't generate those labels?
+     * Need to explore how this interacts with the "tag as code start point" feature.
+   * To make this work well, we probably also need:
+     Do a refactoring rename on project symbol name changes.  Requires
+     breaking the change into small pieces.
  * Add a feature to quickly format "LDA #<lo / LDA #<hi" situations.
    See https://github.com/fadden/6502bench/issues/120 (related: #21)
  * Improve the "find" feature.  Case-sensitivity, regex, incremental
@@ -165,14 +188,6 @@ Contents:
  * Make the Apply button in Project Properties immediate, rather than
    waiting until the dialog closes.  This would create a new undo item
    every time Apply was hit, which might be useful.
- * The data operand editor should allow arguments other than hex for
-   the data argument in "fill" operations, e.g. ".fill 80,'*'" for a line of
-   asterisks.  Would also be good to allow hex for the count argument.
-   See https://github.com/fadden/6502bench/issues/116
- * Make the data operand editor a bit smarter about selecting appropriate
-   defaults when formatting strings.  Add a shortcut to make selection
-   and formatting of strings easier.
-   (See https://github.com/fadden/6502bench/issues/70)
  * Have a "no really, it's a string" mode that overrides the current
    string-detection heuristics and forces something to be encoded as
    a string, even if it's mostly control characters.
@@ -181,9 +196,6 @@ Contents:
    the numeric operand resolver convert it to whatever symbol happens to
    be at $2000.  There are various scenarios where this is more convenient
    than entering a label.
- * In the data operand editor, split "Address" into "Data Address and "Code
-   Address".  The latter applies a code entry point hint to the target
-   address so you don't have to go through and add them by hand.
  * When a local variable table item is double-clicked on, open the editor
    with that item selected and focused.
  * Support expressions.
@@ -207,8 +219,6 @@ Contents:
      and find the best match.
    * Could pop up a list of possible matches and let the user choose.
      Set default to best option.
- * Do a refactoring rename on project symbol name changes.  Requires
-   breaking the change into small pieces.
  * Add internal "see also" links in comments and notes.
  * Create tooltips for data operand editor items, especially when they're
    disabled ("you don't have an even number of items selected").
