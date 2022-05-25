@@ -169,7 +169,8 @@ Contents:
      * Need to explore how this interacts with the "tag as code start point" feature.
    * To make this work well, we probably also need:
      Do a refactoring rename on project symbol name changes.  Requires
-     breaking the change into small pieces.
+     breaking the change into small pieces.  One tricky item is making it work
+     correctly when there's a user label with the same name.
  * Add a feature to quickly format "LDA #<lo / LDA #<hi" situations.
    See https://github.com/fadden/6502bench/issues/120 (related: #21)
  * Improve the "find" feature.  Case-sensitivity, regex, incremental
