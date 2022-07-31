@@ -1,5 +1,8 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2022/07/31 v1.8.4-dev1 ###
+ * Updated SNES definitions [@absindx].
+
 ## 2022/05/18 v1.8.3 ##
 ### 2022/05/01 v1.8.3-dev3 ###
 New features:
