@@ -40,7 +40,8 @@ Contents:
    selection as a string using whatever format mode seems best").
    Especially useful for non-US keyboards, where the existing keyboard
    shortcuts may not be convenient.
-   (See https://github.com/fadden/6502bench/issues/55, #54, etc.)
+   (See https://github.com/fadden/6502bench/issues/55, #54,
+   https://github.com/fadden/6502bench/issues/135, etc.)
 
 ### Code List ###
 
