@@ -38,6 +38,8 @@ Contents:
    sequence for any of the Edit or Actions menu items, and perhaps for
    additional things not defined there (like "instantly format the
    selection as a string using whatever format mode seems best").
+   Especially useful for non-US keyboards, where the existing keyboard
+   shortcuts may not be convenient.
    (See https://github.com/fadden/6502bench/issues/55, #54, etc.)
 
 ### Code List ###
