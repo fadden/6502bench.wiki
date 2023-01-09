@@ -58,12 +58,16 @@ Contents:
      be toggled with a keyboard shortcut.
    * Or, have a mode where only the first line of long string and
      dense-hex items are shown.  Can be toggled with a keyboard shortcut.
+ * Add optional syntax highlighting.  See https://github.com/fadden/6502bench/issues/134 .
  * Labeling improvements.
    * Auto-detection of loop labels.  Rename auto labels from "L1234" to
      "]LOOP" if the only references to it are short backward conditional
      branches.  Should be fast enough to do in the on-screen list.
    * Support for "anonymous" labels, like "3b" or "--".  Assemblers vary
      widely in what they support, so this may be hard to define.
+ * Improve readability for longer labels by placing them on a separate
+   line on-screen.  (Otherwise it's necessary to make the label column
+   very wide.)
  * Provide a way to identify labels in comments, so that when a label
    is renamed the comment is updated automatically.  (Otherwise it's
    fragile to refer to variables by name in comments.)  Markers are
@@ -74,15 +78,16 @@ Contents:
    to a manageable level, and reduces the amount of work required after
    every edit because we don't have to update stuff in tabs that aren't
    visible (assuming we have incremental code analysis).
- * Show characters next to single-byte default-format operands if they're
-   in the primary character encoding range (e.g. `LDA #$41 'A'`).
  * Code and data that runs off the end of a bank should have their
    address shown in red, especially on non-65816.  (It currently flows
    into the next bank.)
- * Show numeric values next to some labels in on-screen display.  Toggle to
+ * Show alternate values next to some labels in on-screen display.  Toggle to
    enable in settings.
    * Show branch offsets the way the IIgs monitor does, e.g. `BRA 200F {+0C}`.
    * Show value of address labels, e.g. `LDA ZP {$80}` and `STA DATA {$4000}`.
+     (cf. https://github.com/fadden/6502bench/issues/136)
+   * Show characters next to single-byte default-format operands if they're
+     in the primary character encoding range (e.g. `LDA #$41 'A'`).
  * Add signed decimal as a format, so we can `LDY #-1` instead of `LDY #$ff`.
  * Allow greater flexibility in long comments.  See https://github.com/fadden/6502bench/issues/111
    for ideas on making it look like you can have multiple comments per offset,
@@ -248,6 +253,13 @@ Contents:
  * Add a ComboBox enum variable type.  Useful for things like C64 colors.
  * Consider adding a live-verify function that tests all parameters and
    returns useful diagnostics.
+
+### Hex Dump ###
+
+ * Use the same font as the main code list.
+ * Support PETSCII glyphs.  Requires a custom font (https://style64.org/petscii/)
+   and conversion routines.  See https://github.com/fadden/6502bench/issues/136 .
+ * Add Mac OS Roman glyphs.
 
 ### Other ###
 
