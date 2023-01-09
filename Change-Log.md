@@ -1,11 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2022/01/09 v1.8.4 ##
 ### 2023/01/05 v1.8.4-dev2 ###
 Bug fixes:
  * Added workaround for project file size limitation (#137).
 
 Other changes:
- * Bumped maximum size of C64 font visualizers.
+ * Increased maximum size of C64 font visualizers.
 
 ### 2022/07/31 v1.8.4-dev1 ###
 Other changes:
