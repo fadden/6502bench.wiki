@@ -65,6 +65,12 @@ Contents:
      branches.  Should be fast enough to do in the on-screen list.
    * Support for "anonymous" labels, like "3b" or "--".  Assemblers vary
      widely in what they support, so this may be hard to define.
+   * Define a way to set an "area" label that could overlap with other labels,
+     similar to the way that project/platform symbols with length values work.
+     This would allow a general label ("saved_game_state") and specific labels
+     ("current_level", "current_hp").  It would also allow large data items to
+     be formatted as something other than a monolithic block.
+     https://github.com/fadden/6502bench/issues/138
  * Improve readability for longer labels by placing them on a separate
    line on-screen.  (Otherwise it's necessary to make the label column
    very wide.)
