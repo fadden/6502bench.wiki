@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2022/02/14 v1.8.5-dev1 ###
+Bug fixes:
+ * Fixed transparency handling in C64 visualizer (#145).
+
 ## 2022/01/09 v1.8.4 ##
 ### 2023/01/05 v1.8.4-dev2 ###
 Bug fixes:
