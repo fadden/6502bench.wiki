@@ -310,12 +310,10 @@ Contents:
 
 ### Code Analysis ###
 
- * Improve multi-bank code handling, where code overlays switch the ROM image and
-   jmp/jsr to it.  We need a way to tell the code analyzer to ignore a jmp/jsr
-   (if the ROM isn't included in the file) or to target a different address region.
-   If the operand has a symbol set, start the address search at the symbol's
-   address rather than the reference address.  (See e.g.
-   https://github.com/fadden/6502bench/issues/147 )
+ * Improve multi-bank code handling, where code is present at the same address in
+   multiple banks.  We need a way to tell the code analyzer to not follow a
+   JMP/JSR, so that we don't add branch targets in the middle of the wrong code.
+   https://github.com/fadden/6502bench/issues/147
  * Add an "isolated region" checkbox to the address region editor.  Factor it
    into the address-to-offset calculation to allow for code that gets uploaded
    to a place with a separate address space.
