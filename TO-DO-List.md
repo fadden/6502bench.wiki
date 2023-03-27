@@ -520,13 +520,18 @@ Contents:
    (one per ROM chip).  Would need to allow selection of files within an
    archive/image and perhaps a "load map" for multi-file items.
 
- * Improve support for sharing exported symbols between projects.
+ * Improve support for sharing symbols between projects that span
+   multiple binaries.
    * Current approach requires a manual import, but can pull the symbols
      directly out of another .dis65 project file.
    * Could do an auto-export when a project is saved, generating a .sym65
      symbol file with exported symbols.
    * Could link projects together, so they automatically import symbols
-     from each other when the project is loaded.
+     from each other when the project is loaded.  Ideally this would happen
+     "live", with project changes being detected automatically.
+   * We currently only export symbols that are marked for export.  This is
+     desirable for a static mechanism like we currently have, but may not be
+     needed if a "live" import side is only pulling in the symbols it needs.
    * (see also https://github.com/fadden/6502bench/issues/148)
 
  * If DEBUG features are enabled, add a "load it anyway" button when
