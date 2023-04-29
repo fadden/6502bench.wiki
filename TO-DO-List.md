@@ -51,6 +51,7 @@ Contents:
    make user interaction more fluid.
  * Add a vertical bar with a graphical representation of the contents.
    Use different colors for code/data, notes, global labels, long comments.
+   At the very least, an address region representation would be helpful.
  * Code list clutter reduction.
    * Add show/hide region mechanic that allows you to collapse regions
      of the file to a single line, similar to Visual Studio regions.
