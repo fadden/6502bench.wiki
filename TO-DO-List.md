@@ -133,6 +133,7 @@ Contents:
    (The goal is to be able to find everything that references a DP
    address; this may be insufficient since it only works if there's a
    global def with at least one reference.)
+ * We should generate references to address region pre-labels.
 
 ### Symbols Window ###
 
