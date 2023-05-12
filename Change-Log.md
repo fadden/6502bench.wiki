@@ -1,5 +1,10 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2022/05/12 v1.8.5 ##
+### 2022/05/10 v1.8.5-dev2 ###
+Bug fixes:
+ * Fix format overwrite test (#150).
+
 ### 2022/02/14 v1.8.5-dev1 ###
 Bug fixes:
  * Fixed transparency handling in C64 visualizer (#145).
