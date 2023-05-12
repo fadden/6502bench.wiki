@@ -5,6 +5,9 @@ A detailed log of changes, in reverse chronological order.
 Bug fixes:
  * Fix format overwrite test (#150).
 
+Other changes:
+ * Remove unused PNG from manifest.
+
 ### 2022/02/14 v1.8.5-dev1 ###
 Bug fixes:
  * Fixed transparency handling in C64 visualizer (#145).
