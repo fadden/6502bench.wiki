@@ -1,5 +1,14 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2024/04/22 v1.8.6-dev1 ###
+New features:
+ * Added additional symbol files for C64 [@cryptoboy].
+ * Added label file generator (#151).
+
+Other changes:
+ * Changed label placement from "if too long" checkbox to tri-state.
+ * Code list font size can be set to arbitrary value.
+
 ## 2022/05/12 v1.8.5 ##
 ### 2022/05/10 v1.8.5-dev2 ###
 Bug fixes:
