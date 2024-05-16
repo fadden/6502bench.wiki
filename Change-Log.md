@@ -1,5 +1,6 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2022/05/04 v1.8.6 ##
 ### 2024/04/22 v1.8.6-dev1 ###
 New features:
  * Added additional symbol files for C64 [@cryptoboy].
