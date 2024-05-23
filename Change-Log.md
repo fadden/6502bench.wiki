@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2024/05/23 v1.9.0-dev1 ###
+New features:
+ * Added address region isolation (#139).
+
+Other changes:
+ * Disabled "prefer 32-bit" flag in build.
+
 ## 2022/05/04 v1.8.6 ##
 ### 2024/04/22 v1.8.6-dev1 ###
 New features:
