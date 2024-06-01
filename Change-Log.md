@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2024/06/01 v1.9.0-dev2 ###
+New features:
+ * Added binary includes (#144).
+
 ### 2024/05/23 v1.9.0-dev1 ###
 New features:
  * Added address region isolation (#139).
