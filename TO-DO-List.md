@@ -397,10 +397,6 @@ Contents:
 
 ## Source Code Generation ##
 
- * Add ability to write sections of the file to an external binary file, which
-   is then referenced with a binary-import pseudo-op.  Useful for large binary
-   chunks like music data that can also be viewed with an appropriate tool.
-   (See https://github.com/fadden/6502bench/issues/144)
  * Provide a way to send extra arguments to the assembler.  Might need
    to be per-project rather than general asm config.
    (Can be done with .BAT; see https://github.com/fadden/6502bench/issues/81)
