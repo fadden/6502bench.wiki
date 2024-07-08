@@ -1,5 +1,17 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2024/07/08 v1.9.0-dev3 ###
+New features:
+ * Added "fancy" formatting for long comments (#111).
+
+Other changes:
+ * Address table formatter now looks at project/platform symbols (#160).
+ * Full-line comment delimiter shown on-screen is now configurable.
+ * Merlin 32 asm source generator now uses '*' for full-line comments.
+
+Bug fixes:
+ * Corrected Applesoft shape table visualizer.
+
 ### 2024/06/01 v1.9.0-dev2 ###
 New features:
  * Added binary includes (#144).
