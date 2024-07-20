@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2024/07/20 v1.9.0-alpha1 ###
+Bug fixes:
+ * Fixed crash that happened when max operand width wasn't set in settings file.
+
 ### 2024/07/08 v1.9.0-dev3 ###
 New features:
  * Added "fancy" formatting for long comments (#111).
