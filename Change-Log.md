@@ -1,5 +1,12 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2024/08/09 v1.9.0-alpha2 ###
+New features:
+ * Added auto-save (#161).
+
+Other changes:
+ * The "seek nearby targets" feature is now disabled by default for new projects.
+
 ### 2024/07/20 v1.9.0-alpha1 ###
 Bug fixes:
  * Fixed crash that happened when max operand width wasn't set in settings file.
