@@ -1,5 +1,10 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2025/01/19 ##
+### 2024/09/15 v1.9.1-dev1 ###
+New features:
+ * Added "omit implicit acc operand" feature.
+
 ## 2024/08/19 v1.9.0 ##
 ### 2024/08/09 v1.9.0-alpha2 ###
 New features:
