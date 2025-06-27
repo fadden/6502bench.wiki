@@ -203,8 +203,6 @@ Contents:
    searching, "you have wrapped" dialog disable.  Normalize string
    delimiters so searching for "'A'" finds 'A', "A", ‘A’, etc.
    Should be a floating window.
-   * Add a Visual Studio-style "find all" that displays the results in
-     a double-clickable table.
  * Enable "define project symbol" for constants.
  * Intellisense-style auto-complete of symbol names.
  * Proper handling of MVN/MVP double-operand editing.  (We can tuck a
