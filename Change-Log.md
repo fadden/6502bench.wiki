@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2025/06/27 v1.9.2-dev3 ###
+New features:
+ * Added "find all".
+
 ### 2025/06/22 v1.9.2-dev2 ###
 New features:
  * Added "copy out" button to References panel.
