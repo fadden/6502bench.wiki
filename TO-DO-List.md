@@ -223,6 +223,7 @@ Contents:
    than entering a label.
  * When a local variable table item is double-clicked on, open the editor
    with that item selected and focused.
+ * Allow formatting of generated offset expressions, e.g. "FOO+127" vs. "FOO+$7f".
  * Support expressions.
    * Start with simple expressions, such as ORing of multiple constants
      or defining an offset as the difference between two symbols.
