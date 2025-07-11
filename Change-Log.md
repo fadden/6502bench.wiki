@@ -1,5 +1,19 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2025/07/11 v1.9.2-dev5 ###
+Bug fixes:
+ * Corrected Merlin 32 DP op generation.
+
+New features:
+ * Added semi-automatic jump table tagging.
+
+### 2025/07/09 v1.9.2-dev4 ###
+Other changes:
+ * Match width of Notes panel text column to panel width.
+
+Bug fixes:
+ * Fixed crash and bad handling of isolated regions in GetOperandTargetOffset().
+
 ### 2025/06/27 v1.9.2-dev3 ###
 New features:
  * Added "find all".
