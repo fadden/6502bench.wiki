@@ -95,7 +95,6 @@ Contents:
      (cf. https://github.com/fadden/6502bench/issues/136)
    * Show characters next to single-byte default-format operands if they're
      in the primary character encoding range (e.g. `LDA #$41 'A'`).
- * Add signed decimal as a format, so we can `LDY #-1` instead of `LDY #$ff`.
  * Allow greater flexibility in long comments.  See https://github.com/fadden/6502bench/issues/111
    for ideas on making it look like you can have multiple comments per offset,
    insert blank lines between statements, etc.
