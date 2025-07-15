@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2025/07/15 v1.9.2-alpha1 ###
+New features:
+ * Added signed-decimal formatting of immediate instruction operands and data items.
+
 ### 2025/07/11 v1.9.2-dev5 ###
 Bug fixes:
  * Corrected Merlin 32 DP op generation.
