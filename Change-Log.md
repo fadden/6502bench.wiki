@@ -1,5 +1,9 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2025/07/16 v1.9.2-alpha2 ###
+New features:
+ * Added support for 24+8 addresses to Format Address Table.
+
 ### 2025/07/15 v1.9.2-alpha1 ###
 New features:
  * Added signed-decimal formatting of immediate instruction operands and data items.
