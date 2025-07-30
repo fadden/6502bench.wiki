@@ -315,11 +315,7 @@ Contents:
 
 ### Code Analysis ###
 
- * Improve multi-bank code handling, where code is present at the same address in
-   multiple banks.  We need a way to tell the code analyzer to not follow a
-   JMP/JSR, so that we don't add branch targets in the middle of the wrong code.
-   https://github.com/fadden/6502bench/issues/147
- * Finish W65C02 support (currently ignores the ZP arg for BBR/BBS).
+ * Improve W65C02 support (currently ignores the ZP arg for BBR/BBS).
  * Add support for the HuC6280 CPU, used in the TurboGrafx-16.
    (See https://github.com/fadden/6502bench/issues/106 )
  * Try to improve "smart PLP".
