@@ -1,5 +1,13 @@
 A detailed log of changes, in reverse chronological order.
 
+### 2025/07/30 v1.10.0-alpha1 ###
+New features:
+ * Added "disregard operand address" (#174).
+
+Bug fixes:
+ * Treat PEA operand as imm const16 (#172).
+ * Fix some 65816 operand formatting issues.
+
 ### 2025/07/16 v1.9.2-alpha2 ###
 New features:
  * Added support for 24+8 addresses to Format Address Table.
