@@ -1,5 +1,6 @@
 A detailed log of changes, in reverse chronological order.
 
+## 2025/08/02 v1.10.0 ##
 ### 2025/07/30 v1.10.0-alpha1 ###
 New features:
  * Added "disregard operand address" (#174).
