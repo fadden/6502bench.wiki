@@ -1,8 +1,8 @@
 A detailed log of changes, in reverse chronological order.
 
-### 2025/09/04 v1.10.1-dev1 ###
-Other changes:
- * Generate macros for big-endian values in 64tass output (#175).
+[ **NOTE:** While this sometimes had more detail than the contents in the Releases page, it's
+largely redundant, and will not be updated going forward. ]
+
 
 ## 2025/08/02 v1.10.0 ##
 ### 2025/07/30 v1.10.0-alpha1 ###
