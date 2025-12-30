@@ -318,6 +318,7 @@ Contents:
  * Improve W65C02 support (currently ignores the ZP arg for BBR/BBS).
  * Add support for the HuC6280 CPU, used in the TurboGrafx-16.
    (See https://github.com/fadden/6502bench/issues/106 )
+ * Add support for the Mitsubishi MELPS 740 (limited assembler support).
  * Try to improve "smart PLP".
  * Incremental code analysis.  Changes that potentially affect the code flow
    require the code analysis pass to be repeated.  For a large 65816 project
